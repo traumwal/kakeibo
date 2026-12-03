@@ -289,3 +289,55 @@ legend { font-size: 0.85rem; color: var(--muted); padding: 0 4px; }
 .card.list.picker-list { padding: 4px 6px; }
 .picker-list > li { padding: 0; }
 .picker-list .sub-row { padding: 10px; }
+
+/* ホームの並び: スマホは1列 (Apple Pay → 合計 → お知らせ → グラフ)、PC は左にグラフ・右にお知らせ */
+.dash { display: flex; flex-direction: column; }
+.dash-main, .dash-side { display: contents; }
+.dash-side > * { order: 2; }
+.dash-side > .dash-inbox { order: 0; }
+.dash-main > * { order: 3; }
+.dash-main > .hero { order: 1; }
+.side-brand, .tabbar .side-add { display: none; }
+
+/* PC: 左にサイドバー、中身は広く使う */
+@media (min-width: 960px) {
+  body { font-size: 15.5px; }
+  .app { max-width: none; margin: 0; padding: 0 0 0 220px; }
+  .page { max-width: 760px; margin: 0 auto; padding: 28px 32px 48px; }
+  .page.page-wide { max-width: 1180px; }
+  .toast { left: calc(110px + 50vw - 240px); right: auto; width: 480px; }
+  .banner { margin: 0; }
+
+  .tabbar { top: 0; bottom: 0; right: auto; width: 220px; flex-direction: column; justify-content: flex-start; gap: 2px; padding: 20px 12px; border-top: none; border-right: 1px solid var(--border); }
+  .side-brand { display: block; font-weight: 800; font-size: 1.25rem; letter-spacing: 0.02em; color: var(--accent); padding: 4px 12px 18px; }
+  .tabbar button { flex: none; max-width: none; flex-direction: row; justify-content: flex-start; gap: 12px; padding: 10px 12px; font-size: 0.95rem; border-radius: 10px; }
+  .tabbar button:hover { background: var(--hover); }
+  .tabbar button.on { background: var(--hover); }
+  .tabbar .tab-icon { width: 1.4em; text-align: center; font-size: 1.1rem; }
+  .tabbar .side-add { display: block; margin-top: 16px; justify-content: center; padding: 11px 12px; color: var(--accent-text); font-weight: 700; }
+  .tabbar .side-add:hover { background: var(--accent); filter: brightness(1.08); }
+  .fab { display: none; }
+
+  .month-nav { justify-content: flex-start; gap: 8px; }
+  .period-toggle { margin: -4px 0 16px; }
+  .page-wide .view-toggle { max-width: 420px; }
+
+  /* ホーム: 左に合計とグラフ、右にお知らせ類 */
+  .dash { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 0 20px; align-items: start; }
+  .dash-main, .dash-side { display: block; }
+  .dash-side { position: sticky; top: 24px; }
+  .dash-side .tiles { grid-template-columns: 1fr; }
+  .card { padding: 18px 20px; }
+  .card.list { padding: 4px 20px; }
+
+  /* サブスク・記録・設定: カードを2列に並べる */
+  .subs .sub-groups, .settings-cols { columns: 2; column-gap: 20px; }
+  .expenses-page .cat-cols { columns: 2; column-gap: 20px; }
+  .sub-groups > *, .settings-cols > *, .cat-cols > * { break-inside: avoid; }
+  .sub-groups .sub-group-head:first-child { margin-top: 0; }
+  .sub-groups > div { display: inline-block; width: 100%; margin-bottom: 6px; }
+}
+
+@media (min-width: 1400px) {
+  .dash { grid-template-columns: minmax(0, 1fr) 380px; }
+}
