@@ -1,63 +1,64 @@
 :root {
-  --bg: #f7f3ec;
-  --surface: #fffdf9;
-  --text: #2b2622;
-  --muted: #857c72;
-  --border: #ece5da;
-  --grid: #f0ebe2;
-  --hover: rgba(47, 143, 111, 0.08);
-  --accent: #2f8f6f;
+  /* テーマ「夜の銀行」: 濃紺〜緑のグラデーションの合計カード、すっきりした青みのグレー */
+  --bg: #eef1f5;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --grid: #edf1f6;
+  --hover: rgba(13, 148, 136, 0.08);
+  --accent: #0d9488;
   --accent-text: #ffffff;
-  --c1: #3f9b7a;
-  --c2: #f0a35e;
-  --owe: #c8553d;
-  --lent: #2f8f6f;
-  --danger: #c0392b;
-  --radius: 22px;
+  --c1: #0f766e;
+  --c2: #38bdf8;
+  --owe: #e11d48;
+  --lent: #0d9488;
+  --danger: #dc2626;
+  --radius: 18px;
   --card-border: transparent;
-  --shadow: 0 1px 2px rgba(80, 60, 30, 0.04), 0 4px 16px rgba(80, 60, 30, 0.06);
-  --shadow-lg: 0 10px 30px rgba(47, 143, 111, 0.35);
-  --hero-bg: linear-gradient(135deg, #6dbb98 0%, #2f8f6f 100%);
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 14px 34px rgba(8, 47, 73, 0.4);
+  --hero-bg: linear-gradient(140deg, #0b1f33 0%, #0d3b4f 45%, #0f766e 100%);
   --hero-text: #ffffff;
-  --hero-muted: rgba(255, 255, 255, 0.82);
-  --hero-track: rgba(255, 255, 255, 0.28);
-  --hero-pill: rgba(255, 255, 255, 0.2);
-  --hero-over: #ffe1d6;
-  --seg-bg: #efe9df;
-  --cat-s: 62%;
-  --cat-l: 60%;
-  --cat-gray-l: 72%;
-  --badge-s: 70%;
-  --badge-l: 92%;
+  --hero-muted: rgba(226, 240, 255, 0.75);
+  --hero-track: rgba(255, 255, 255, 0.18);
+  --hero-pill: rgba(255, 255, 255, 0.14);
+  --hero-over: #fda4af;
+  --seg-bg: #e4e9f0;
+  --cat-s: 70%;
+  --cat-l: 52%;
+  --cat-gray-l: 70%;
+  --badge-s: 80%;
+  --badge-l: 94%;
   --font-num: 'Inter Num', system-ui, -apple-system, sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #161412;
-    --surface: #211e1b;
-    --text: #efe9e2;
-    --muted: #a59c92;
-    --border: #332e29;
-    --grid: #2c2824;
-    --hover: rgba(109, 187, 152, 0.1);
-    --accent: #6dbb98;
-    --accent-text: #0f1f18;
-    --c1: #5fb08f;
-    --c2: #f0a35e;
-    --owe: #f08a6d;
-    --lent: #6dbb98;
+    --bg: #0a111e;
+    --surface: #131c2b;
+    --text: #e6edf6;
+    --muted: #94a3b8;
+    --border: #223047;
+    --grid: #1c2739;
+    --hover: rgba(45, 212, 191, 0.1);
+    --accent: #2dd4bf;
+    --accent-text: #06201c;
+    --c1: #14b8a6;
+    --c2: #38bdf8;
+    --owe: #fb7185;
+    --lent: #2dd4bf;
     --danger: #f87171;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.25);
-    --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.45);
-    --hero-bg: linear-gradient(135deg, #3d8a6b 0%, #1f5f4a 100%);
-    --hero-over: #ffc9b8;
-    --seg-bg: #2a2622;
-    --cat-s: 55%;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 20px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 14px 34px rgba(0, 0, 0, 0.5);
+    --hero-bg: linear-gradient(140deg, #0d2238 0%, #0f4256 45%, #11806f 100%);
+    --hero-over: #fda4af;
+    --seg-bg: #1c2739;
+    --cat-s: 65%;
     --cat-l: 58%;
-    --cat-gray-l: 50%;
-    --badge-s: 30%;
-    --badge-l: 22%;
+    --cat-gray-l: 55%;
+    --badge-s: 45%;
+    --badge-l: 20%;
     color-scheme: dark;
   }
 }
@@ -452,4 +453,5 @@ main > .page { animation: page-in 0.28s ease both; }
   .side-brand { display: flex; }
   .tabbar .tab-icon { padding: 0; width: auto; background: none !important; }
   .tabbar .side-add { display: flex; }
+  .fab { display: none; }
 }
