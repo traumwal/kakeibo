@@ -492,3 +492,20 @@ main > .page { animation: page-in 0.28s ease both; }
 @media (min-width: 960px) {
   .tabbar { background: var(--glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
 }
+
+/* 合計カードに浮かぶ星と光の粒: ゆっくり上へ漂いながら、またたく */
+.hero-main > .sparkles { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.spark { position: absolute; border-radius: 50%; background: #fff4dc; box-shadow: 0 0 6px 1px rgba(255, 230, 180, 0.8); opacity: 0;
+  animation: spark-float var(--dur) linear var(--delay) infinite, spark-twinkle var(--tw) ease-in-out var(--delay) infinite; }
+.spark.star { border-radius: 0; background: #fffaf0; box-shadow: none; filter: drop-shadow(0 0 4px rgba(255, 225, 170, 0.95));
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
+@keyframes spark-float {
+  0% { transform: translate(0, 24px); opacity: 0; }
+  15% { opacity: 1; }
+  80% { opacity: 0.9; }
+  100% { transform: translate(14px, -70px); opacity: 0; }
+}
+@keyframes spark-twinkle { 0%, 100% { scale: 1; } 50% { scale: 0.45; } }
+@media (prefers-reduced-motion: reduce) {
+  .spark { animation: none; opacity: 0.75; }
+}

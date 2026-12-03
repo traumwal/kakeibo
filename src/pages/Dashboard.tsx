@@ -10,6 +10,7 @@ import { isUsd, yenCharge } from '../lib/fx';
 import { billingDatesUntil } from '../lib/calc';
 import type { PayDraft } from '../lib/quickadd';
 import { Icon } from '../components/Icon';
+import { Sparkles } from '../components/Sparkles';
 import { useCountUp } from '../hooks/useCountUp';
 
 const isOnNow = (s: { endDate?: string }) => !s.endDate || s.endDate > today();
@@ -52,6 +53,7 @@ export function Dashboard({ go, onAdd, onOpenPay }: { go: (t: Tab) => void; onAd
       <div className="dash">
         <div className="dash-main">
           <section className="card hero hero-main">
+            <Sparkles />
             <div className="label">{isMonth ? '今月の支出合計' : `${period.year}年の支出合計`}</div>
             <div className="big num">{formatYen(shownTotal)}</div>
             <div className={diff > 0 ? 'delta pill up' : 'delta pill down'}>
