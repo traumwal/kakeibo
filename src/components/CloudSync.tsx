@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useStore, type SyncStatus } from '../hooks/useStore';
 import { supabase } from '../lib/supabase';
+import { displayLogin, toAuthEmail } from '../lib/loginId';
 
 const LABEL: Record<SyncStatus, string> = {
   disabled: '未設定',
@@ -15,7 +16,7 @@ const time = (d: Date) => d.toLocaleTimeString('ja-JP', { hour: '2-digit', minut
 
 export function CloudSync() {
   const { cloud } = useStore();
-  const [email, setEmail] = useState('');
+  const [loginId, setLoginId] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
@@ -34,24 +35,40 @@ export function CloudSync() {
   const submit = async (mode: 'signIn' | 'signUp') => {
     setErr(null);
     setInfo(null);
-    if (!email.trim() || password.length < 6) {
-      setErr('メールアドレスと6文字以上のパスワードを入れてください');
+    const key = toAuthEmail(loginId);
+    if (key.error !== undefined) {
+      setErr(key.error);
+      return;
+    }
+    if (password.length < 6) {
+      setErr('パスワードは6文字以上にしてください');
       return;
     }
     setBusy(true);
-    const creds = { email: email.trim(), password };
+    const creds = { email: key.email, password };
     if (mode === 'signIn') {
       const { error } = await client.auth.signInWithPassword(creds);
       if (error) setErr(error.message === 'Email not confirmed'
-        ? 'メールアドレスの確認がまだです。届いたメールのリンクを開いてから、もう一度ログインしてください'
-        : 'メールアドレスかパスワードが正しくありません');
+        ? key.kind === 'id'
+          ? 'このIDはまだ使えません。Supabase の Authentication → Sign In / Providers → Email で「Confirm email」をオフにしてから、もう一度新規登録してください'
+          : 'メールアドレスの確認がまだです。届いたメールのリンクを開いてから、もう一度ログインしてください'
+        : key.kind === 'id' ? 'ログインIDかパスワードが正しくありません' : 'メールアドレスかパスワードが正しくありません');
     } else {
       const { data, error } = await client.auth.signUp({
         ...creds,
-        options: { emailRedirectTo: location.origin + import.meta.env.BASE_URL },
+        options: key.kind === 'email' ? { emailRedirectTo: location.origin + import.meta.env.BASE_URL } : undefined,
       });
-      if (error) setErr(error.message);
-      else if (!data.session) setInfo('確認メールを送りました。メールのリンクを開いたあと、ここでログインしてください');
+      if (error) {
+        setErr(/already registered|already exists/i.test(error.message)
+          ? key.kind === 'id' ? 'そのログインIDはもう使われています。自分のIDなら「ログイン」を押してください' : 'そのメールアドレスはもう登録されています'
+          : key.kind === 'id' && /email/i.test(error.message)
+            ? `このIDでは登録できませんでした(${error.message})。Supabase の Authentication → Sign In / Providers → Email で「Confirm email」をオフにしてください`
+            : error.message);
+      } else if (!data.session) {
+        setInfo(key.kind === 'id'
+          ? 'Supabase の設定でメール確認がオンになっているため、IDだけでは使えません。Authentication → Sign In / Providers → Email で「Confirm email」をオフにしてから、もう一度新規登録してください'
+          : '確認メールを送りました。メールのリンクを開いたあと、ここでログインしてください');
+      }
     }
     setBusy(false);
   };
@@ -68,7 +85,7 @@ export function CloudSync() {
           </span>
         </p>
         {cloud.status === 'error' && cloud.error && <p className="error">{cloud.error}</p>}
-        <p className="note">{cloud.email} でログイン中。同じメールアドレスでログインした端末どうしで、データが自動で同期されます。</p>
+        <p className="note">「{displayLogin(cloud.email)}」でログイン中。ほかのスマホや PC でも、同じログインIDとパスワードでログインすると、同じデータが自動で同期されます。</p>
         <div className="actions">
           <button className="btn" onClick={cloud.syncNow} disabled={cloud.status === 'syncing'}>今すぐ同期</button>
           <button className="btn danger" onClick={() => confirm('ログアウトしますか?(この端末のデータは残ります)') && cloud.signOut()}>ログアウト</button>
@@ -82,11 +99,12 @@ export function CloudSync() {
       <h2>クラウド同期</h2>
       <p className="note">
         ログインすると、データがクラウドにも保存され、スマホと PC など複数の端末で同じデータを使えます。
-        はじめての場合はメールアドレスとパスワードを決めて「新規登録」してください。
+        はじめての場合は好きなログインIDとパスワードを決めて「新規登録」し、ほかの端末では同じIDとパスワードで「ログイン」してください。
+        メールアドレスで登録済みの場合は、ログインIDの欄にメールアドレスを入れてください。
       </p>
       <form className="form" style={{ marginTop: 12 }} onSubmit={(e) => { e.preventDefault(); void submit('signIn'); }}>
-        <label>メールアドレス
-          <input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+        <label>ログインID(半角英数字3文字以上。メールアドレスでも可)
+          <input type="text" required autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} value={loginId} onChange={(e) => setLoginId(e.target.value)} />
         </label>
         <label>パスワード(6文字以上)
           <input type="password" required minLength={6} autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
