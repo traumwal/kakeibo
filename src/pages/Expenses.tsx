@@ -8,7 +8,7 @@ import { Modal } from '../components/Modal';
 import { SubIcon } from '../components/SubIcon';
 import { PeriodNav, usePeriod } from '../components/PeriodNav';
 import { statements, type Statement } from '../lib/card';
-import { frequentShops, guessShopCategory, matchPayment, type FrequentShop, type PayDraft } from '../lib/quickadd';
+import { frequentShops, type FrequentShop } from '../lib/frequent';
 
 type View = 'category' | 'date' | 'payment';
 const VIEWS: [View, string][] = [['category', '分類別'], ['date', '日付順'], ['payment', '支払い別']];
@@ -27,16 +27,14 @@ const loadBasis = (): 'use' | 'withdraw' => {
 const allMonthsOf = (year: number) => Array.from({ length: 12 }, (_, i) => `${year}-${String(i + 1).padStart(2, '0')}`);
 const md = (date: string) => `${Number(date.slice(5, 7))}/${Number(date.slice(8))}`;
 
-export function Expenses({ goSettings, draft, clearDraft, formRequested, clearFormRequest }: {
+export function Expenses({ goSettings, formRequested, clearFormRequest }: {
   goSettings: () => void;
-  draft?: PayDraft | null;
-  clearDraft?: () => void;
   formRequested?: boolean;
   clearFormRequest?: () => void;
 }) {
-  const { data, update, cloud } = useStore();
+  const { data, update } = useStore();
   const [period, actions] = usePeriod();
-  const [editing, setEditingState] = useState<Expense | 'new' | null>(draft || formRequested ? 'new' : null);
+  const [editing, setEditingState] = useState<Expense | 'new' | null>(formRequested ? 'new' : null);
   // ホームの「+」や、アプリを開いたときの合図で記録画面を開く (別の記録を編集中なら邪魔しない)。合図は一度で消す
   useEffect(() => {
     if (!formRequested) return;
@@ -44,7 +42,6 @@ export function Expenses({ goSettings, draft, clearDraft, formRequested, clearFo
     clearFormRequest?.();
   }, [formRequested]); // eslint-disable-line react-hooks/exhaustive-deps
   const setEditing = (v: Expense | 'new' | null) => {
-    if (v === null) clearDraft?.();
     setEditingState(v);
   };
   const [view, setViewState] = useState<View>(loadView);
@@ -80,8 +77,6 @@ export function Expenses({ goSettings, draft, clearDraft, formRequested, clearFo
       expenses: d.expenses.some((x) => x.id === e.id) ? d.expenses.map((x) => (x.id === e.id ? e : x)) : [...d.expenses, e],
     }));
     if (!isYear) actions.setYm(ymOf(e.date));
-    // 受け取り箱から開いた支払いなら、記録したので受け取り箱から消す
-    if (editing === 'new' && draft?.inboxId != null) cloud.removeInbox(draft.inboxId);
     setEditing(null);
   };
 
@@ -195,13 +190,6 @@ export function Expenses({ goSettings, draft, clearDraft, formRequested, clearFo
       {editing && (
         <ExpenseForm
           initial={editing === 'new' ? undefined : editing}
-          draft={editing === 'new' && draft ? {
-            amount: draft.amount,
-            date: draft.date,
-            memo: draft.shop,
-            payment: matchPayment(draft.card, data.settings.paymentMethods),
-            category: guessShopCategory(draft.shop, data.expenses, data.settings.categories),
-          } : undefined}
           categories={data.settings.categories}
           shops={editing === 'new' ? frequentShops(data.expenses, today()) : []}
           payments={data.settings.paymentMethods}
@@ -357,10 +345,8 @@ function YearCardSummary({ card, list }: { card: string; list: Statement[] }) {
 
 type PayMode = 'self' | 'iPaid' | 'friendPaid';
 
-function ExpenseForm({ initial, draft, categories, shops, payments, defaultPayment, friends, onSave, onClose, onDelete }: {
+function ExpenseForm({ initial, categories, shops, payments, defaultPayment, friends, onSave, onClose, onDelete }: {
   initial?: Expense;
-  /** ショートカットから開いたときの入力済みの値 */
-  draft?: Partial<Expense>;
   categories: string[];
   /** よく使うメモ (新しく記録するときだけ) */
   shops: FrequentShop[];
@@ -371,18 +357,14 @@ function ExpenseForm({ initial, draft, categories, shops, payments, defaultPayme
   onClose: () => void;
   onDelete: (id: string) => void;
 }) {
-  const { cloud } = useStore();
-  // ホーム画面のアプリではなく Safari で開いていて、同期もしていない (ホーム画面のアプリに記録が届かない)
-  const standalone = (navigator as { standalone?: boolean }).standalone || matchMedia('(display-mode: standalone)').matches;
-  const unsynced = !standalone && (cloud.status === 'signedOut' || cloud.status === 'disabled');
   const initMode: PayMode = initial?.settlements?.[0]?.type ?? 'self';
-  const [date, setDate] = useState(initial?.date ?? draft?.date ?? today());
-  const [category, setCategory] = useState(initial?.category ?? draft?.category ?? categories[0] ?? 'その他');
-  const [memo, setMemo] = useState(initial?.memo ?? draft?.memo ?? '');
-  const [payment, setPayment] = useState(initial ? initial.payment ?? '' : draft?.payment ?? (defaultPayment && payments.includes(defaultPayment) ? defaultPayment : ''));
+  const [date, setDate] = useState(initial?.date ?? today());
+  const [category, setCategory] = useState(initial?.category ?? categories[0] ?? 'その他');
+  const [memo, setMemo] = useState(initial?.memo ?? '');
+  const [payment, setPayment] = useState(initial ? initial.payment ?? '' : (defaultPayment && payments.includes(defaultPayment) ? defaultPayment : ''));
   const [mode, setMode] = useState<PayMode>(initMode);
   const amountRef = useRef<HTMLInputElement>(null);
-  const [mine, setMine] = useState(initial ? String(initial.amount) : draft?.amount ? String(draft.amount) : '');
+  const [mine, setMine] = useState(initial ? String(initial.amount) : '');
   const [total, setTotal] = useState(initial?.total != null ? String(initial.total) : '');
   const [allFriends, setAllFriends] = useState(friends);
   const [newFriends, setNewFriends] = useState<Friend[]>([]);
@@ -444,23 +426,19 @@ function ExpenseForm({ initial, draft, categories, shops, payments, defaultPayme
   return (
     <Modal title={initial ? '記録を編集' : '支出を記録'} onClose={onClose}>
       <form className="form" onSubmit={submit}>
-        {draft && !draft.amount && <p className="note over">払ったときに金額が届いていなかったので(QUICPay・iD など)、金額を入れてください</p>}
-        {draft && <p className="note">Apple Pay の支払いから入力しました。{draft.memo && 'メモにはお店の名前が入っています。'}下の「よく使うメモ」のボタンか手入力で、使ったもの(漫画・ランチなど)に置き換えられます。分類を確かめて保存してください</p>}
-        {draft && unsynced && <p className="note over">Safari で開いています。ホーム画面のアプリとはデータが別なので、設定の「クラウド同期」にログインしておくと、ここで保存した記録がアプリにも届きます</p>}
         <label>金額(円){mode === 'iPaid' && '・自分の分'}
-          <input ref={amountRef} required type="number" inputMode="numeric" min="0" value={mine} autoFocus={!initial && !draft?.amount} onChange={(e) => setMine(e.target.value)} />
+          <input ref={amountRef} required type="number" inputMode="numeric" min="0" value={mine} autoFocus={!initial} onChange={(e) => setMine(e.target.value)} />
         </label>
         {shops.length > 0 && (
           <div className="field">
-            <span className="field-label">{draft ? 'よく使うメモ(タップでメモと分類を置き換えます)' : 'よく使うメモ(タップで分類・支払い方法も入ります)'}</span>
+            <span className="field-label">よく使うメモ(タップで分類・支払い方法も入ります)</span>
             <div className="chips shop-chips">
               {shops.map((s) => (
                 <button type="button" key={s.shop} className={memo === s.shop ? 'chip on' : 'chip'} aria-pressed={memo === s.shop}
                   onClick={() => {
                     setMemo(s.shop);
                     if (categories.includes(s.category)) setCategory(s.category);
-                    // Apple Pay から開いたときは、実際に払ったカードのままにする
-                    if (!draft) setPayment(s.payment ?? '');
+                    setPayment(s.payment ?? '');
                     amountRef.current?.focus();
                   }}>{s.shop}</button>
               ))}
