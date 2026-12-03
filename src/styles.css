@@ -1,41 +1,41 @@
 :root {
-  /* テーマ「雲の上のビル」: 夜明けの空、雲、すりガラスのカード、雲から突き出た高層ビル */
-  --bg: #dbe9fb;
+  /* テーマ「雲の上のビル・夕焼け」: ラベンダー〜ピンク〜オレンジの空、すりガラスのカード、夕日を背にしたビル */
+  --bg: #f6d3c4;
   --surface: #ffffff;
-  --glass: rgba(255, 255, 255, 0.68);
+  --glass: rgba(255, 250, 246, 0.7);
   --glass-border: rgba(255, 255, 255, 0.85);
-  --text: #18264a;
-  --muted: #5b6886;
-  --border: #dbe3f0;
-  --grid: rgba(120, 145, 190, 0.16);
-  --hover: rgba(59, 111, 216, 0.08);
-  --accent: #3563d4;
+  --text: #2a1f3d;
+  --muted: #6e6180;
+  --border: #ecdbd6;
+  --grid: rgba(150, 110, 130, 0.15);
+  --hover: rgba(212, 81, 47, 0.08);
+  --accent: #d4512f;
   --accent-text: #ffffff;
-  --c1: #3563d4;
-  --c2: #f2a46b;
-  --owe: #d9465f;
-  --lent: #2a8f87;
-  --danger: #d43c4f;
+  --c1: #6b4fbb;
+  --c2: #f29a4a;
+  --owe: #d43d5a;
+  --lent: #2f8f86;
+  --danger: #cf3350;
   --radius: 22px;
   --card-border: var(--glass-border);
-  --shadow: 0 1px 2px rgba(40, 70, 130, 0.05), 0 10px 30px rgba(40, 70, 130, 0.1);
-  --shadow-lg: 0 18px 40px rgba(37, 72, 160, 0.35);
-  --sky: radial-gradient(ellipse 45% 9% at 12% 78%, rgba(255, 255, 255, 0.95), transparent 70%),
-    radial-gradient(ellipse 38% 7% at 85% 64%, rgba(255, 255, 255, 0.85), transparent 70%),
-    radial-gradient(ellipse 30% 6% at 60% 90%, rgba(255, 255, 255, 0.9), transparent 70%),
-    radial-gradient(ellipse 28% 5% at 30% 30%, rgba(255, 255, 255, 0.55), transparent 70%),
-    radial-gradient(circle at 88% 6%, rgba(255, 226, 190, 0.7), transparent 28%),
-    linear-gradient(180deg, #9cc4f7 0%, #c9defb 30%, #eaf2fd 62%, #fcefe4 100%);
-  --hero-bg: linear-gradient(165deg, #1d3c8f 0%, #3563d4 55%, #79a6f2 100%);
+  --shadow: 0 1px 2px rgba(90, 40, 60, 0.05), 0 10px 30px rgba(110, 50, 70, 0.1);
+  --shadow-lg: 0 18px 40px rgba(122, 52, 92, 0.38);
+  --sky: radial-gradient(ellipse 45% 9% at 12% 78%, rgba(255, 236, 222, 0.95), transparent 70%),
+    radial-gradient(ellipse 38% 7% at 85% 62%, rgba(255, 220, 210, 0.85), transparent 70%),
+    radial-gradient(ellipse 30% 6% at 60% 90%, rgba(255, 240, 225, 0.9), transparent 70%),
+    radial-gradient(ellipse 28% 5% at 30% 32%, rgba(255, 225, 235, 0.5), transparent 70%),
+    radial-gradient(circle at 78% 72%, rgba(255, 205, 120, 0.75), transparent 30%),
+    linear-gradient(180deg, #c3b1ec 0%, #e6b2c8 28%, #f6b39c 55%, #f9c98f 78%, #fde5c2 100%);
+  --hero-bg: linear-gradient(170deg, #2e2463 0%, #74408f 38%, #d65f72 72%, #f39a52 100%);
   --hero-text: #ffffff;
-  --hero-muted: rgba(235, 243, 255, 0.85);
+  --hero-muted: rgba(255, 238, 230, 0.85);
   --hero-track: rgba(255, 255, 255, 0.25);
   --hero-pill: rgba(255, 255, 255, 0.18);
-  --hero-over: #ffd2c2;
-  --hero-glow: rgba(255, 214, 170, 0.45);
-  --skyline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 140' preserveAspectRatio='xMaxYMax meet'%3E%3Cdefs%3E%3Cfilter id='b' x='-20%25' y='-50%25' width='140%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='3'/%3E%3C/filter%3E%3C/defs%3E%3Cg fill='white' fill-opacity='0.16'%3E%3Crect x='30' y='62' width='16' height='78' rx='1.5'/%3E%3Crect x='50' y='30' width='20' height='110' rx='1.5'/%3E%3Crect x='74' y='48' width='16' height='92' rx='1.5'/%3E%3Crect x='94' y='12' width='24' height='128' rx='1.5'/%3E%3Crect x='122' y='52' width='18' height='88' rx='1.5'/%3E%3Crect x='144' y='34' width='14' height='106' rx='1.5'/%3E%3Crect x='162' y='66' width='24' height='74' rx='1.5'/%3E%3Crect x='105' y='-6' width='2' height='18'/%3E%3Crect x='59' y='16' width='2' height='14'/%3E%3C/g%3E%3Cg fill='white' fill-opacity='0.12'%3E%3Crect x='33' y='70' width='10' height='1.2'/%3E%3Crect x='33' y='79' width='10' height='1.2'/%3E%3Crect x='33' y='88' width='10' height='1.2'/%3E%3Crect x='33' y='97' width='10' height='1.2'/%3E%3Crect x='33' y='106' width='10' height='1.2'/%3E%3Crect x='33' y='115' width='10' height='1.2'/%3E%3Crect x='53' y='38' width='14' height='1.2'/%3E%3Crect x='53' y='47' width='14' height='1.2'/%3E%3Crect x='53' y='56' width='14' height='1.2'/%3E%3Crect x='53' y='65' width='14' height='1.2'/%3E%3Crect x='53' y='74' width='14' height='1.2'/%3E%3Crect x='53' y='83' width='14' height='1.2'/%3E%3Crect x='53' y='92' width='14' height='1.2'/%3E%3Crect x='53' y='101' width='14' height='1.2'/%3E%3Crect x='53' y='110' width='14' height='1.2'/%3E%3Crect x='77' y='56' width='10' height='1.2'/%3E%3Crect x='77' y='65' width='10' height='1.2'/%3E%3Crect x='77' y='74' width='10' height='1.2'/%3E%3Crect x='77' y='83' width='10' height='1.2'/%3E%3Crect x='77' y='92' width='10' height='1.2'/%3E%3Crect x='77' y='101' width='10' height='1.2'/%3E%3Crect x='77' y='110' width='10' height='1.2'/%3E%3Crect x='97' y='20' width='18' height='1.2'/%3E%3Crect x='97' y='29' width='18' height='1.2'/%3E%3Crect x='97' y='38' width='18' height='1.2'/%3E%3Crect x='97' y='47' width='18' height='1.2'/%3E%3Crect x='97' y='56' width='18' height='1.2'/%3E%3Crect x='97' y='65' width='18' height='1.2'/%3E%3Crect x='97' y='74' width='18' height='1.2'/%3E%3Crect x='97' y='83' width='18' height='1.2'/%3E%3Crect x='97' y='92' width='18' height='1.2'/%3E%3Crect x='97' y='101' width='18' height='1.2'/%3E%3Crect x='97' y='110' width='18' height='1.2'/%3E%3Crect x='125' y='60' width='12' height='1.2'/%3E%3Crect x='125' y='69' width='12' height='1.2'/%3E%3Crect x='125' y='78' width='12' height='1.2'/%3E%3Crect x='125' y='87' width='12' height='1.2'/%3E%3Crect x='125' y='96' width='12' height='1.2'/%3E%3Crect x='125' y='105' width='12' height='1.2'/%3E%3Crect x='125' y='114' width='12' height='1.2'/%3E%3Crect x='147' y='42' width='8' height='1.2'/%3E%3Crect x='147' y='51' width='8' height='1.2'/%3E%3Crect x='147' y='60' width='8' height='1.2'/%3E%3Crect x='147' y='69' width='8' height='1.2'/%3E%3Crect x='147' y='78' width='8' height='1.2'/%3E%3Crect x='147' y='87' width='8' height='1.2'/%3E%3Crect x='147' y='96' width='8' height='1.2'/%3E%3Crect x='147' y='105' width='8' height='1.2'/%3E%3Crect x='147' y='114' width='8' height='1.2'/%3E%3Crect x='165' y='74' width='18' height='1.2'/%3E%3Crect x='165' y='83' width='18' height='1.2'/%3E%3Crect x='165' y='92' width='18' height='1.2'/%3E%3Crect x='165' y='101' width='18' height='1.2'/%3E%3Crect x='165' y='110' width='18' height='1.2'/%3E%3C/g%3E%3Cg fill='white' fill-opacity='0.4' filter='url%28%23b%29'%3E%3Cellipse cx='10' cy='112' rx='40' ry='14'/%3E%3Cellipse cx='70' cy='106' rx='46' ry='16'/%3E%3Cellipse cx='140' cy='110' rx='44' ry='15'/%3E%3Cellipse cx='195' cy='104' rx='40' ry='16'/%3E%3C/g%3E%3Cg fill='white' fill-opacity='0.7' filter='url%28%23b%29'%3E%3Cellipse cx='0' cy='128' rx='46' ry='16'/%3E%3Cellipse cx='60' cy='124' rx='50' ry='18'/%3E%3Cellipse cx='125' cy='128' rx='48' ry='17'/%3E%3Cellipse cx='190' cy='122' rx='46' ry='18'/%3E%3Crect x='-10' y='130' width='220' height='20'/%3E%3C/g%3E%3C/svg%3E");
-  --seg-bg: rgba(255, 255, 255, 0.55);
-  --cat-s: 68%;
+  --hero-over: #ffe2a8;
+  --hero-glow: rgba(255, 200, 110, 0.7);
+  --skyline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 140' preserveAspectRatio='xMaxYMax meet'%3E%3Cdefs%3E%3Cfilter id='b' x='-20%25' y='-50%25' width='140%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='3'/%3E%3C/filter%3E%3C/defs%3E%3Cg fill='%231c1238' fill-opacity='0.55'%3E%3Crect x='30' y='62' width='16' height='78' rx='1.5'/%3E%3Crect x='50' y='30' width='20' height='110' rx='1.5'/%3E%3Crect x='74' y='48' width='16' height='92' rx='1.5'/%3E%3Crect x='94' y='12' width='24' height='128' rx='1.5'/%3E%3Crect x='122' y='52' width='18' height='88' rx='1.5'/%3E%3Crect x='144' y='34' width='14' height='106' rx='1.5'/%3E%3Crect x='162' y='66' width='24' height='74' rx='1.5'/%3E%3Crect x='105' y='-6' width='2' height='18'/%3E%3Crect x='59' y='16' width='2' height='14'/%3E%3C/g%3E%3Cg fill='%23ffd27a' fill-opacity='0.75'%3E%3Crect x='33' y='69' width='4' height='2.4' rx='0.6'/%3E%3Crect x='33' y='76' width='4' height='2.4' rx='0.6'/%3E%3Crect x='39' y='83' width='4' height='2.4' rx='0.6'/%3E%3Crect x='33' y='90' width='4' height='2.4' rx='0.6'/%3E%3Crect x='33' y='97' width='4' height='2.4' rx='0.6'/%3E%3Crect x='39' y='97' width='4' height='2.4' rx='0.6'/%3E%3Crect x='61' y='37' width='6' height='2.4' rx='0.6'/%3E%3Crect x='61' y='58' width='6' height='2.4' rx='0.6'/%3E%3Crect x='53' y='72' width='6' height='2.4' rx='0.6'/%3E%3Crect x='61' y='72' width='6' height='2.4' rx='0.6'/%3E%3Crect x='61' y='114' width='6' height='2.4' rx='0.6'/%3E%3Crect x='77' y='55' width='4' height='2.4' rx='0.6'/%3E%3Crect x='83' y='55' width='4' height='2.4' rx='0.6'/%3E%3Crect x='83' y='69' width='4' height='2.4' rx='0.6'/%3E%3Crect x='77' y='83' width='4' height='2.4' rx='0.6'/%3E%3Crect x='83' y='111' width='4' height='2.4' rx='0.6'/%3E%3Crect x='107' y='33' width='8' height='2.4' rx='0.6'/%3E%3Crect x='97' y='47' width='8' height='2.4' rx='0.6'/%3E%3Crect x='107' y='47' width='8' height='2.4' rx='0.6'/%3E%3Crect x='97' y='61' width='8' height='2.4' rx='0.6'/%3E%3Crect x='107' y='68' width='8' height='2.4' rx='0.6'/%3E%3Crect x='97' y='75' width='8' height='2.4' rx='0.6'/%3E%3Crect x='107' y='82' width='8' height='2.4' rx='0.6'/%3E%3Crect x='107' y='89' width='8' height='2.4' rx='0.6'/%3E%3Crect x='107' y='96' width='8' height='2.4' rx='0.6'/%3E%3Crect x='125' y='59' width='5' height='2.4' rx='0.6'/%3E%3Crect x='132' y='59' width='5' height='2.4' rx='0.6'/%3E%3Crect x='132' y='66' width='5' height='2.4' rx='0.6'/%3E%3Crect x='125' y='73' width='5' height='2.4' rx='0.6'/%3E%3Crect x='132' y='80' width='5' height='2.4' rx='0.6'/%3E%3Crect x='125' y='87' width='5' height='2.4' rx='0.6'/%3E%3Crect x='125' y='94' width='5' height='2.4' rx='0.6'/%3E%3Crect x='132' y='101' width='5' height='2.4' rx='0.6'/%3E%3Crect x='147' y='62' width='3' height='2.4' rx='0.6'/%3E%3Crect x='152' y='62' width='3' height='2.4' rx='0.6'/%3E%3Crect x='152' y='76' width='3' height='2.4' rx='0.6'/%3E%3Crect x='147' y='90' width='3' height='2.4' rx='0.6'/%3E%3Crect x='152' y='97' width='3' height='2.4' rx='0.6'/%3E%3Crect x='152' y='111' width='3' height='2.4' rx='0.6'/%3E%3Crect x='165' y='80' width='8' height='2.4' rx='0.6'/%3E%3Crect x='175' y='80' width='8' height='2.4' rx='0.6'/%3E%3Crect x='165' y='94' width='8' height='2.4' rx='0.6'/%3E%3Crect x='175' y='101' width='8' height='2.4' rx='0.6'/%3E%3Crect x='165' y='108' width='8' height='2.4' rx='0.6'/%3E%3Crect x='175' y='108' width='8' height='2.4' rx='0.6'/%3E%3Crect x='165' y='115' width='8' height='2.4' rx='0.6'/%3E%3C/g%3E%3Cg fill='%23ffc9b0' fill-opacity='0.45' filter='url%28%23b%29'%3E%3Cellipse cx='10' cy='112' rx='40' ry='14'/%3E%3Cellipse cx='70' cy='106' rx='46' ry='16'/%3E%3Cellipse cx='140' cy='110' rx='44' ry='15'/%3E%3Cellipse cx='195' cy='104' rx='40' ry='16'/%3E%3C/g%3E%3Cg fill='%23ffe4d2' fill-opacity='0.75' filter='url%28%23b%29'%3E%3Cellipse cx='0' cy='128' rx='46' ry='16'/%3E%3Cellipse cx='60' cy='124' rx='50' ry='18'/%3E%3Cellipse cx='125' cy='128' rx='48' ry='17'/%3E%3Cellipse cx='190' cy='122' rx='46' ry='18'/%3E%3Crect x='-10' y='130' width='220' height='20'/%3E%3C/g%3E%3C/svg%3E");
+  --seg-bg: rgba(255, 255, 255, 0.5);
+  --cat-s: 66%;
   --cat-l: 58%;
   --cat-gray-l: 72%;
   --badge-s: 80%;
@@ -44,40 +44,40 @@
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
-  /* 夜: 雲の上の星空と、灯りのついたビル */
+  /* 日が沈んだあと: 濃い藍色の空に、地平線だけ夕日の名残り */
   :root:not([data-theme='light']) {
-    --bg: #0b1430;
-    --surface: #17213f;
-    --glass: rgba(26, 37, 72, 0.62);
-    --glass-border: rgba(140, 170, 255, 0.14);
-    --text: #e7edfb;
-    --muted: #9aa8c7;
-    --border: #2a3760;
-    --grid: rgba(150, 175, 230, 0.14);
-    --hover: rgba(120, 160, 255, 0.12);
-    --accent: #7da2ff;
-    --accent-text: #0b1430;
-    --c1: #6f95ff;
-    --c2: #f5b17e;
-    --owe: #ff8197;
-    --lent: #5fd3c6;
-    --danger: #ff7a8a;
+    --bg: #140f2c;
+    --surface: #221a40;
+    --glass: rgba(36, 27, 66, 0.62);
+    --glass-border: rgba(255, 180, 200, 0.12);
+    --text: #f1e9f5;
+    --muted: #b3a5c4;
+    --border: #3a2e5c;
+    --grid: rgba(200, 170, 220, 0.13);
+    --hover: rgba(255, 150, 120, 0.12);
+    --accent: #ff9a6b;
+    --accent-text: #2a1220;
+    --c1: #9d86f0;
+    --c2: #f7a85e;
+    --owe: #ff8aa0;
+    --lent: #6fd6c8;
+    --danger: #ff7a8e;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.3);
     --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.5);
-    --sky: radial-gradient(1px 1px at 12% 8%, #fff, transparent), radial-gradient(1px 1px at 32% 18%, #fff, transparent),
-      radial-gradient(1.5px 1.5px at 58% 6%, #fff, transparent), radial-gradient(1px 1px at 76% 22%, #fff, transparent),
-      radial-gradient(1px 1px at 90% 12%, #fff, transparent), radial-gradient(1.5px 1.5px at 44% 32%, rgba(255, 255, 255, 0.8), transparent),
-      radial-gradient(ellipse 45% 8% at 15% 82%, rgba(120, 140, 200, 0.35), transparent 70%),
-      radial-gradient(ellipse 38% 7% at 85% 70%, rgba(120, 140, 200, 0.28), transparent 70%),
-      linear-gradient(180deg, #070d22 0%, #0f1b42 55%, #233062 100%);
-    --hero-bg: linear-gradient(165deg, #121f52 0%, #2541a3 60%, #4d74d8 100%);
-    --hero-glow: rgba(160, 190, 255, 0.25);
+    --sky: radial-gradient(1px 1px at 12% 8%, #fff, transparent), radial-gradient(1px 1px at 32% 16%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 58% 6%, #fff, transparent), radial-gradient(1px 1px at 76% 20%, #fff, transparent),
+      radial-gradient(1px 1px at 90% 10%, #fff, transparent), radial-gradient(1.5px 1.5px at 44% 28%, rgba(255, 255, 255, 0.8), transparent),
+      radial-gradient(ellipse 45% 8% at 15% 82%, rgba(190, 120, 160, 0.3), transparent 70%),
+      radial-gradient(ellipse 38% 7% at 85% 70%, rgba(190, 120, 160, 0.25), transparent 70%),
+      linear-gradient(180deg, #0c0a22 0%, #1e1644 45%, #432556 78%, #6b3350 100%);
+    --hero-bg: linear-gradient(170deg, #1b1540 0%, #48296c 40%, #a1435f 75%, #d9714a 100%);
+    --hero-glow: rgba(255, 170, 100, 0.45);
     --seg-bg: rgba(255, 255, 255, 0.08);
     --cat-s: 65%;
-    --cat-l: 62%;
+    --cat-l: 64%;
     --cat-gray-l: 55%;
     --badge-s: 45%;
-    --badge-l: 22%;
+    --badge-l: 24%;
     color-scheme: dark;
   }
 }
@@ -480,11 +480,11 @@ main > .page { animation: page-in 0.28s ease both; }
 .card, .tile, .month-nav .icon-btn { background: var(--glass); backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2); }
 .seg button.on { background: var(--surface); }
 .hero-main { background: var(--hero-bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
-.hero-main::after { right: -40px; top: -60px; width: 240px; height: 240px; background: radial-gradient(circle, var(--hero-glow), transparent 68%); }
+.hero-main::after { right: 6%; top: auto; bottom: -50px; width: 260px; height: 260px; background: radial-gradient(circle, var(--hero-glow) 0%, rgba(255, 170, 90, 0.25) 35%, transparent 68%); }
 .hero-main::before { content: ''; position: absolute; right: 0; bottom: 0; width: 52%; height: 100%; background: var(--skyline) no-repeat right bottom / contain; pointer-events: none; -webkit-mask-image: linear-gradient(to right, transparent, #000 35%); mask-image: linear-gradient(to right, transparent, #000 35%); }
 .hero-main > * { position: relative; z-index: 1; }
 .hero-main { padding-bottom: 34px; }
-.hero-main .split > div > b { text-shadow: 0 1px 8px rgba(20, 40, 110, 0.35); }
+.hero-main .split > div > b { text-shadow: 0 1px 8px rgba(60, 20, 60, 0.4); }
 .tabbar { background: var(--glass); border-color: var(--glass-border); }
 @media (min-width: 960px) {
   .tabbar { background: var(--glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
