@@ -68,12 +68,14 @@ export default function App() {
         {tab === 'settings' && <Settings />}
       </main>
       <nav className="tabbar">
+        <div className="side-brand" aria-hidden>kakeibo</div>
         {TABS.map((t) => (
           <button key={t.id} className={tab === t.id ? 'on' : ''} onClick={() => { setTab(t.id); window.scrollTo(0, 0); }}>
             <span className="tab-icon" aria-hidden>{t.icon}</span>
             {t.label}
           </button>
         ))}
+        <button className="btn primary side-add" onClick={() => { openForm(); window.scrollTo(0, 0); }}>+ 支出を記録</button>
       </nav>
     </div>
   );

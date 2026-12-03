@@ -42,8 +42,9 @@ export function Settings() {
   };
 
   return (
-    <div className="page">
+    <div className="page page-wide settings">
       <h1>設定</h1>
+      <div className="settings-cols">
       <section className="card">
         <h2>分類と月の予算</h2>
         <p className="note">左の ≡ を押したまま上下に動かすと並べ替えられます。この順番が記録タブの並び順になり、上にあるものほど記録するときに選びやすくなります。名前をタップすると変更できます(記録の分類も一緒に変わります)。予算を入れると、超えたときに赤く表示されます</p>
@@ -173,6 +174,7 @@ export function Settings() {
             onChange={(e) => { const f = e.target.files?.[0]; if (f) importJson(f); e.target.value = ''; }} />
         </div>
       </section>
+      </div>
     </div>
   );
 }

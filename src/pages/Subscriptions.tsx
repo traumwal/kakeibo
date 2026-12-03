@@ -150,7 +150,7 @@ export function Subscriptions() {
   };
 
   return (
-    <div className="page">
+    <div className="page page-wide subs">
       <h1>サブスク・固定費</h1>
       <section className="card hero">
         <div className="split">
@@ -179,15 +179,19 @@ export function Subscriptions() {
       </div>
       {active.length === 0 && <p className="empty">サブスクや家賃・通信費など、毎月かかるものを登録しましょう</p>}
       {active.length > 0 && !grouped && <ul className="card list sub-list">{active.map(row)}</ul>}
-      {grouped && groups.map((g) => (
-        <div key={g.category}>
-          <div className="sub-group-head">
-            <span>{subCategoryLabel(g.category)}</span>
-            <span>月 <b className="num">{formatYen(g.monthly)}</b></span>
-          </div>
-          <ul className="card list sub-list">{g.subs.map(row)}</ul>
+      {grouped && (
+        <div className="sub-groups">
+          {groups.map((g) => (
+            <div key={g.category}>
+              <div className="sub-group-head">
+                <span>{subCategoryLabel(g.category)}</span>
+                <span>月 <b className="num">{formatYen(g.monthly)}</b></span>
+              </div>
+              <ul className="card list sub-list">{g.subs.map(row)}</ul>
+            </div>
+          ))}
         </div>
-      ))}
+      )}
       {groups.some((g) => g.category === UNCLASSIFIED_SUB) && grouped && (
         <p className="note">「未分類」のものは、編集で分類(娯楽・AI・交通など)を選ぶと、カテゴリ別のグラフでその分類に入ります</p>
       )}

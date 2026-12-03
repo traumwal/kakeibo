@@ -86,7 +86,7 @@ export function Expenses({ goSettings, draft, clearDraft, formRequested, clearFo
   };
 
   return (
-    <div className="page">
+    <div className="page page-wide expenses-page">
       <PeriodNav period={period} actions={actions} suffix="の記録" />
       <div className="seg view-toggle" role="tablist">
         {VIEWS.map(([v, l]) => (
@@ -107,10 +107,12 @@ export function Expenses({ goSettings, draft, clearDraft, formRequested, clearFo
             </div>
           )}
           {groups.length === 0 && <p className="empty">この期間の記録はまだありません</p>}
-          {groups.map((g) => (
-            <CategoryCard key={`${period.label}-${g.category}`} group={g} share={periodTotal > 0 ? g.amount / periodTotal : 0} onEdit={setEditing}
-              multi={isYear} defaultOpen={!isYear} />
-          ))}
+          <div className="cat-cols">
+            {groups.map((g) => (
+              <CategoryCard key={`${period.label}-${g.category}`} group={g} share={periodTotal > 0 ? g.amount / periodTotal : 0} onEdit={setEditing}
+                multi={isYear} defaultOpen={!isYear} />
+            ))}
+          </div>
           {groups.some((g) => g.items.some((i) => i.kind === 'sub')) && <p className="note">サブスクの編集はサブスクのタブから</p>}
         </>
       )}
@@ -128,10 +130,12 @@ export function Expenses({ goSettings, draft, clearDraft, formRequested, clearFo
                 <button className="btn primary" onClick={() => setEditing('new')}>+ 記録する</button>
               </div>
               {payGroups.length === 0 && <p className="empty">この期間の記録はまだありません</p>}
-              {payGroups.map((g) => (
-                <CategoryCard key={`${period.label}-${g.category}`} group={g} share={periodTotal > 0 ? g.amount / periodTotal : 0} onEdit={setEditing}
-                  multi={isYear} defaultOpen={false} showCategory />
-              ))}
+              <div className="cat-cols">
+                {payGroups.map((g) => (
+                  <CategoryCard key={`${period.label}-${g.category}`} group={g} share={periodTotal > 0 ? g.amount / periodTotal : 0} onEdit={setEditing}
+                    multi={isYear} defaultOpen={false} showCategory />
+                ))}
+              </div>
               {payGroups.length > 0 && (
                 <p className="note">
                   サブスクの分も含めた、カードごとの合計です。{payGroups.some((g) => g.category === NO_PAYMENT_LABEL) && '「未設定」は記録やサブスクの編集で支払い方法を選ぶと振り分けられます。'}
@@ -150,9 +154,11 @@ export function Expenses({ goSettings, draft, clearDraft, formRequested, clearFo
                 </p>
               )}
               {hasRules && stmts.length === 0 && <p className="empty">この期間の引き落としはありません</p>}
-              {isYear
-                ? yearCards.map((c) => <YearCardSummary key={c.card} card={c.card} list={c.list} />)
-                : stmts.map((st) => <StatementCard key={`${st.card}-${st.payDate}`} st={st} onEdit={setEditing} />)}
+              <div className="cat-cols">
+                {isYear
+                  ? yearCards.map((c) => <YearCardSummary key={c.card} card={c.card} list={c.list} />)
+                  : stmts.map((st) => <StatementCard key={`${st.card}-${st.payDate}`} st={st} onEdit={setEditing} />)}
+              </div>
               {hasRules && stmts.length > 0 && (
                 <p className="note">利用日と締め日から計算した額です。サブスクは請求日に全額で数えます。実際の請求額はカード会社の明細で確認してください</p>
               )}
