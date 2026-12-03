@@ -69,7 +69,7 @@ export default function App() {
         {tab === 'settings' && <Settings />}
       </main>
       <nav className="tabbar">
-        <div className="side-brand" aria-hidden><span className="brand-mark"><Icon name="wallet" size={18} /></span>kakeibo</div>
+        <div className="side-brand" aria-hidden><img className="brand-mark" src={`${import.meta.env.BASE_URL}icon-192.png`} alt="" />kakeibo</div>
         {TABS.map((t) => (
           <button key={t.id} className={tab === t.id ? 'on' : ''} onClick={() => { setTab(t.id); window.scrollTo(0, 0); }}>
             <span className="tab-icon"><Icon name={t.icon} size={22} /></span>
