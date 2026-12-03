@@ -74,7 +74,7 @@ export function TrendChart({ data, target }: { data: MonthSummary[]; target: num
   const many = rows.length > 6;
   return (
     <div className="chart">
-      <ResponsiveContainer width="100%" height={240}>
+      <ResponsiveContainer width="100%" height="100%">
         <BarChart data={rows} barCategoryGap="28%" margin={{ top: 20, right: 4, left: -8, bottom: 0 }}>
           <CartesianGrid vertical={false} stroke="var(--grid)" />
           <XAxis dataKey="label" tickLine={false} axisLine={false} interval={0} tick={{ fill: 'var(--muted)', fontSize: many ? 10 : 12 }} />

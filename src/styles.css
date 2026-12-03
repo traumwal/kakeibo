@@ -144,7 +144,7 @@ h3 { font-size: 1rem; margin: 0; }
 .sub-group-head { display: flex; justify-content: space-between; align-items: baseline; margin: 16px 4px 6px; font-size: 0.9rem; color: var(--muted); }
 .sub-group-head b { color: var(--text); font-weight: 600; }
 .hbar-budget { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--text); opacity: 0.5; }
-.chart { margin: 0 -4px; }
+.chart { margin: 0 -4px; height: 240px; }
 
 .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 16px 0 10px; }
 .toolbar h2 { margin: 0; }
@@ -508,4 +508,43 @@ main > .page { animation: page-in 0.28s ease both; }
 @keyframes spark-twinkle { 0%, 100% { scale: 1; } 50% { scale: 0.45; } }
 @media (prefers-reduced-motion: reduce) {
   .spark { animation: none; opacity: 0.75; }
+}
+
+/* PC のホーム: スクロールしなくても1画面に収める
+   上: 月の切り替え / 中: 合計カード(横長) / 下: カテゴリ別と推移を左右に / 右: お知らせ(多ければ中だけスクロール) */
+@media (min-width: 960px) and (min-height: 620px) {
+  .page.home { height: 100vh; display: flex; flex-direction: column; padding-top: 20px; padding-bottom: 20px; }
+  .period-row { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; flex: none; }
+  .period-row .month-nav { margin: 0; }
+  .period-row .period-toggle { margin: 0; width: 140px; }
+  .home .dash { flex: 1; min-height: 0; display: grid; gap: 16px; align-items: stretch;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) 280px; grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas: 'hero hero side' 'cat trend side'; }
+  .home .dash-main { display: contents; }
+  .home .dash-main > .card { margin: 0; }
+  .home .hero-main { grid-area: hero; }
+  .home .card-cat { grid-area: cat; }
+  .home .card-trend { grid-area: trend; }
+  .home .dash-side { grid-area: side; position: static; overflow-y: auto; min-height: 0; padding: 0 4px 4px; margin: 0 -4px; }
+
+  /* 合計カード: 横長なので、合計と内訳を左右に並べる */
+  .home .hero-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; align-content: center; padding: 18px 24px 26px; }
+  .home .hero-main > :not(.sparkles) { grid-column: 1; }
+  .home .hero-main .big { font-size: 2.2rem; margin: 0 0 4px; }
+  .home .hero-main .delta.pill { justify-self: start; }
+  .home .hero-main .split { grid-column: 2; grid-row: 1 / span 4; align-self: center; border-top: none; padding-top: 0; margin-top: 0; flex-direction: column; gap: 10px; padding-right: 150px; }
+  .home .hero-main .split > div { flex: none; }
+  .home .hero-main::before { width: 120px; height: 120px; right: 28px; top: 50%; margin-top: -60px; }
+
+  /* カテゴリ別: 小さめのドーナツと、多いときは中だけスクロールする棒グラフ */
+  .home .card-cat, .home .card-trend { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+  .home .card-cat .cat-overview { flex: 1; min-height: 0; grid-template-columns: 120px minmax(0, 1fr); gap: 18px; }
+  .home .card-cat .donut { width: 120px; height: 120px; margin: 0; }
+  .home .card-cat .donut-center b { font-size: 0.95rem; }
+  .home .card-cat .cat-bars { max-height: 100%; overflow-y: auto; padding-right: 4px; }
+  .home .card-cat .hbars { gap: 10px; }
+  .home .card-cat .hbar-head > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; margin-right: 8px; }
+  .home .card-cat .hbar-head > span:last-child { white-space: nowrap; }
+  .home .card-cat .legend { font-size: 0.75rem; }
+  .home .card-trend .chart { flex: 1; min-height: 160px; height: auto; }
 }

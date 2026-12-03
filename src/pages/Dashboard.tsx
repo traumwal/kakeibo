@@ -47,8 +47,10 @@ export function Dashboard({ go, onAdd, onOpenPay }: { go: (t: Tab) => void; onAd
       .map((d) => ({ sub: s, date: d, yen: yenCharge(s, d, data.settings.fx).yen })));
 
   return (
-    <div className="page page-wide">
-      <PeriodNav period={period} actions={actions} />
+    <div className="page page-wide home">
+      <div className="period-row">
+        <PeriodNav period={period} actions={actions} />
+      </div>
 
       <div className="dash">
         <div className="dash-main">
@@ -78,12 +80,12 @@ export function Dashboard({ go, onAdd, onOpenPay }: { go: (t: Tab) => void; onAd
             </div>
           </section>
 
-          <section className="card">
+          <section className="card card-cat">
             <h2>カテゴリ別</h2>
             <CategoryBars data={categoryTotals(data, period.months)} donut />
           </section>
 
-          <section className="card">
+          <section className="card card-trend">
             <h2>推移</h2>
             <TrendChart data={isMonth ? monthlyTrend(data, period.ym, 6) : yearTrend(data, period.year, nowYm)} target={target} />
           </section>
