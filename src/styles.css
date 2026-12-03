@@ -1,64 +1,83 @@
 :root {
-  /* テーマ「夜の銀行」: 濃紺〜緑のグラデーションの合計カード、すっきりした青みのグレー */
-  --bg: #eef1f5;
+  /* テーマ「雲の上のビル・夕焼け」: ラベンダー〜ピンク〜オレンジの空、すりガラスのカード、夕日を背にしたビル */
+  --bg: #f6d3c4;
   --surface: #ffffff;
-  --text: #0f172a;
-  --muted: #64748b;
-  --border: #e2e8f0;
-  --grid: #edf1f6;
-  --hover: rgba(13, 148, 136, 0.08);
-  --accent: #0d9488;
+  --glass: rgba(255, 250, 246, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --text: #2a1f3d;
+  --muted: #6e6180;
+  --border: #ecdbd6;
+  --grid: rgba(150, 110, 130, 0.15);
+  --hover: rgba(212, 81, 47, 0.08);
+  --accent: #d4512f;
   --accent-text: #ffffff;
-  --c1: #0f766e;
-  --c2: #38bdf8;
-  --owe: #e11d48;
-  --lent: #0d9488;
-  --danger: #dc2626;
-  --radius: 18px;
-  --card-border: transparent;
-  --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.06);
-  --shadow-lg: 0 14px 34px rgba(8, 47, 73, 0.4);
-  --hero-bg: linear-gradient(140deg, #0b1f33 0%, #0d3b4f 45%, #0f766e 100%);
+  --c1: #6b4fbb;
+  --c2: #f29a4a;
+  --owe: #d43d5a;
+  --lent: #2f8f86;
+  --danger: #cf3350;
+  --radius: 22px;
+  --card-border: var(--glass-border);
+  --shadow: 0 1px 2px rgba(90, 40, 60, 0.05), 0 10px 30px rgba(110, 50, 70, 0.1);
+  --shadow-lg: 0 18px 40px rgba(122, 52, 92, 0.38);
+  --sky: radial-gradient(ellipse 45% 9% at 12% 78%, rgba(255, 236, 222, 0.95), transparent 70%),
+    radial-gradient(ellipse 38% 7% at 85% 62%, rgba(255, 220, 210, 0.85), transparent 70%),
+    radial-gradient(ellipse 30% 6% at 60% 90%, rgba(255, 240, 225, 0.9), transparent 70%),
+    radial-gradient(ellipse 28% 5% at 30% 32%, rgba(255, 225, 235, 0.5), transparent 70%),
+    radial-gradient(circle at 78% 72%, rgba(255, 205, 120, 0.75), transparent 30%),
+    linear-gradient(180deg, #c3b1ec 0%, #e6b2c8 28%, #f6b39c 55%, #f9c98f 78%, #fde5c2 100%);
+  --hero-bg: linear-gradient(170deg, #2e2463 0%, #74408f 38%, #d65f72 72%, #f39a52 100%);
   --hero-text: #ffffff;
-  --hero-muted: rgba(226, 240, 255, 0.75);
-  --hero-track: rgba(255, 255, 255, 0.18);
-  --hero-pill: rgba(255, 255, 255, 0.14);
-  --hero-over: #fda4af;
-  --seg-bg: #e4e9f0;
-  --cat-s: 70%;
-  --cat-l: 52%;
-  --cat-gray-l: 70%;
+  --hero-muted: rgba(255, 238, 230, 0.85);
+  --hero-track: rgba(255, 255, 255, 0.25);
+  --hero-pill: rgba(255, 255, 255, 0.18);
+  --hero-over: #ffe2a8;
+  --hero-sun: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff3c4'/%3E%3Cstop offset='0.5' stop-color='%23ffc47a'/%3E%3Cstop offset='1' stop-color='%23ff6f7d'/%3E%3C/linearGradient%3E%3Cmask id='m'%3E%3Crect width='100' height='100' fill='white'/%3E%3Crect x='0' y='56' width='100' height='1.6' fill='black'/%3E%3Crect x='0' y='63' width='100' height='2.4' fill='black'/%3E%3Crect x='0' y='70' width='100' height='3.2' fill='black'/%3E%3Crect x='0' y='78' width='100' height='4' fill='black'/%3E%3Crect x='0' y='87' width='100' height='5' fill='black'/%3E%3C/mask%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='47' fill='url%28%23g%29' mask='url%28%23m%29'/%3E%3C/svg%3E");
+  --hero-clouds: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 70' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='b' x='-10%25' y='-50%25' width='120%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='5'/%3E%3C/filter%3E%3C/defs%3E%3Cg fill='%23ffd6c2' fill-opacity='0.35' filter='url%28%23b%29'%3E%3Cellipse cx='30' cy='46' rx='70' ry='14'/%3E%3Cellipse cx='150' cy='40' rx='80' ry='16'/%3E%3Cellipse cx='270' cy='46' rx='70' ry='14'/%3E%3Cellipse cx='380' cy='38' rx='70' ry='16'/%3E%3C/g%3E%3Cg fill='%23ffe8da' fill-opacity='0.6' filter='url%28%23b%29'%3E%3Cellipse cx='0' cy='64' rx='80' ry='14'/%3E%3Cellipse cx='110' cy='60' rx='90' ry='16'/%3E%3Cellipse cx='230' cy='64' rx='80' ry='14'/%3E%3Cellipse cx='350' cy='58' rx='90' ry='16'/%3E%3Crect x='-20' y='64' width='440' height='20'/%3E%3C/g%3E%3C/svg%3E");
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");
+  --seg-bg: rgba(255, 255, 255, 0.5);
+  --cat-s: 66%;
+  --cat-l: 58%;
+  --cat-gray-l: 72%;
   --badge-s: 80%;
-  --badge-l: 94%;
+  --badge-l: 93%;
   --font-num: 'Inter Num', system-ui, -apple-system, sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
+  /* 日が沈んだあと: 濃い藍色の空に、地平線だけ夕日の名残り */
   :root:not([data-theme='light']) {
-    --bg: #0a111e;
-    --surface: #131c2b;
-    --text: #e6edf6;
-    --muted: #94a3b8;
-    --border: #223047;
-    --grid: #1c2739;
-    --hover: rgba(45, 212, 191, 0.1);
-    --accent: #2dd4bf;
-    --accent-text: #06201c;
-    --c1: #14b8a6;
-    --c2: #38bdf8;
-    --owe: #fb7185;
-    --lent: #2dd4bf;
-    --danger: #f87171;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 20px rgba(0, 0, 0, 0.3);
-    --shadow-lg: 0 14px 34px rgba(0, 0, 0, 0.5);
-    --hero-bg: linear-gradient(140deg, #0d2238 0%, #0f4256 45%, #11806f 100%);
-    --hero-over: #fda4af;
-    --seg-bg: #1c2739;
+    --bg: #140f2c;
+    --surface: #221a40;
+    --glass: rgba(36, 27, 66, 0.62);
+    --glass-border: rgba(255, 180, 200, 0.12);
+    --text: #f1e9f5;
+    --muted: #b3a5c4;
+    --border: #3a2e5c;
+    --grid: rgba(200, 170, 220, 0.13);
+    --hover: rgba(255, 150, 120, 0.12);
+    --accent: #ff9a6b;
+    --accent-text: #2a1220;
+    --c1: #9d86f0;
+    --c2: #f7a85e;
+    --owe: #ff8aa0;
+    --lent: #6fd6c8;
+    --danger: #ff7a8e;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.5);
+    --sky: radial-gradient(1px 1px at 12% 8%, #fff, transparent), radial-gradient(1px 1px at 32% 16%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 58% 6%, #fff, transparent), radial-gradient(1px 1px at 76% 20%, #fff, transparent),
+      radial-gradient(1px 1px at 90% 10%, #fff, transparent), radial-gradient(1.5px 1.5px at 44% 28%, rgba(255, 255, 255, 0.8), transparent),
+      radial-gradient(ellipse 45% 8% at 15% 82%, rgba(190, 120, 160, 0.3), transparent 70%),
+      radial-gradient(ellipse 38% 7% at 85% 70%, rgba(190, 120, 160, 0.25), transparent 70%),
+      linear-gradient(180deg, #0c0a22 0%, #1e1644 45%, #432556 78%, #6b3350 100%);
+    --hero-bg: linear-gradient(170deg, #1b1540 0%, #48296c 40%, #a1435f 75%, #d9714a 100%);
+    --seg-bg: rgba(255, 255, 255, 0.08);
     --cat-s: 65%;
-    --cat-l: 58%;
+    --cat-l: 64%;
     --cat-gray-l: 55%;
     --badge-s: 45%;
-    --badge-l: 20%;
+    --badge-l: 24%;
     color-scheme: dark;
   }
 }
@@ -395,7 +414,6 @@ input:focus, select:focus { outline: none; border-color: var(--accent); box-shad
 
 /* ホームの合計カード */
 .hero-main { position: relative; overflow: hidden; background: var(--hero-bg); color: var(--hero-text); border: none; box-shadow: var(--shadow-lg); padding: 20px 22px; }
-.hero-main::after { content: ''; position: absolute; right: -60px; top: -70px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.18), transparent 70%); pointer-events: none; }
 .hero-main .label, .hero-main .note, .hero-main .target-line { color: var(--hero-muted); }
 .hero-main .target-line b { color: var(--hero-text); }
 .hero-main .target-line .over, .hero-main .target-line b.over { color: var(--hero-over); }
@@ -454,4 +472,40 @@ main > .page { animation: page-in 0.28s ease both; }
   .tabbar .tab-icon { padding: 0; width: auto; background: none !important; }
   .tabbar .side-add { display: flex; }
   .fab { display: none; }
+}
+
+/* ===== テーマ「雲の上のビル」 ===== */
+.app::before { content: ''; position: fixed; inset: 0; z-index: -1; background: var(--sky); pointer-events: none; }
+.card, .tile, .month-nav .icon-btn { background: var(--glass); backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2); }
+.seg button.on { background: var(--surface); }
+.hero-main { background: var(--hero-bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
+/* 合計カードの飾り: 切れ目の入った夕日 (ゆっくり光る)、下に夕焼けの雲、全体にフィルムのようなざらつき */
+.hero-main::before { content: ''; position: absolute; right: 22px; top: 26px; width: 118px; height: 118px; background: var(--hero-sun) no-repeat center / contain; filter: drop-shadow(0 0 22px rgba(255, 180, 120, 0.65)); opacity: 0.95; pointer-events: none; animation: sun-glow 6s ease-in-out infinite; }
+.hero-main::after { content: ''; position: absolute; inset: 0; background: var(--hero-clouds) no-repeat center bottom / 100% 70px, var(--grain) repeat 0 0 / 160px 160px; pointer-events: none; }
+@keyframes sun-glow { 0%, 100% { filter: drop-shadow(0 0 18px rgba(255, 180, 120, 0.5)); transform: translateY(0); } 50% { filter: drop-shadow(0 0 30px rgba(255, 190, 130, 0.85)); transform: translateY(3px); } }
+@media (min-width: 600px) { .hero-main::before { width: 150px; height: 150px; right: 40px; top: 30px; } }
+@media (prefers-reduced-motion: reduce) { .hero-main::before { animation: none; } }
+.hero-main > * { position: relative; z-index: 1; }
+.hero-main { padding-bottom: 34px; }
+.hero-main .split > div > b { text-shadow: 0 1px 8px rgba(60, 20, 60, 0.4); }
+.tabbar { background: var(--glass); border-color: var(--glass-border); }
+@media (min-width: 960px) {
+  .tabbar { background: var(--glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+}
+
+/* 合計カードに浮かぶ星と光の粒: ゆっくり上へ漂いながら、またたく */
+.hero-main > .sparkles { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.spark { position: absolute; border-radius: 50%; background: #fff4dc; box-shadow: 0 0 6px 1px rgba(255, 230, 180, 0.8); opacity: 0;
+  animation: spark-float var(--dur) linear var(--delay) infinite, spark-twinkle var(--tw) ease-in-out var(--delay) infinite; }
+.spark.star { border-radius: 0; background: #fffaf0; box-shadow: none; filter: drop-shadow(0 0 4px rgba(255, 225, 170, 0.95));
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
+@keyframes spark-float {
+  0% { transform: translate(0, 24px); opacity: 0; }
+  15% { opacity: 1; }
+  80% { opacity: 0.9; }
+  100% { transform: translate(14px, -70px); opacity: 0; }
+}
+@keyframes spark-twinkle { 0%, 100% { scale: 1; } 50% { scale: 0.45; } }
+@media (prefers-reduced-motion: reduce) {
+  .spark { animation: none; opacity: 0.75; }
 }

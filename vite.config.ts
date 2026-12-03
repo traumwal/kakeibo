@@ -29,7 +29,7 @@ export default defineConfig({
         short_name: 'kakeibo',
         description: 'サブスクと単発支出をまとめて見える化する家計簿',
         lang: 'ja',
-        theme_color: '#0b1f33',
+        theme_color: '#c3b1ec',
         background_color: '#ffffff',
         display: 'standalone',
         icons: [
