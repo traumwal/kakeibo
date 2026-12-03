@@ -1,3 +1,4 @@
+import { CatBadge } from '../components/Icon';
 import { useEffect, useRef, useState } from 'react';
 import { useStore } from '../hooks/useStore';
 import { currentYen, isOn, markUsed, monthlyAmount, nextBillingDate, reviewCandidates, shiftBilling, sortSubscriptions, subscriptionYear, turnOff, turnOn, undoLastShift } from '../lib/calc';
@@ -184,7 +185,7 @@ export function Subscriptions() {
           {groups.map((g) => (
             <div key={g.category}>
               <div className="sub-group-head">
-                <span>{subCategoryLabel(g.category)}</span>
+                <span className="row-inline"><CatBadge name={subCategoryLabel(g.category)} size={24} />{subCategoryLabel(g.category)}</span>
                 <span>月 <b className="num">{formatYen(g.monthly)}</b></span>
               </div>
               <ul className="card list sub-list">{g.subs.map(row)}</ul>

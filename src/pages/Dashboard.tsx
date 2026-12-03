@@ -9,6 +9,8 @@ import { upcomingWithdrawals } from '../lib/card';
 import { isUsd, yenCharge } from '../lib/fx';
 import { billingDatesUntil } from '../lib/calc';
 import type { PayDraft } from '../lib/quickadd';
+import { Icon } from '../components/Icon';
+import { useCountUp } from '../hooks/useCountUp';
 
 const isOnNow = (s: { endDate?: string }) => !s.endDate || s.endDate > today();
 
@@ -27,6 +29,7 @@ export function Dashboard({ go, onAdd, onOpenPay }: { go: (t: Tab) => void; onAd
   const prevMonths = isMonth ? [addMonths(period.ym, -1)] : monthsOfYear(period.year - 1, nowYm).slice(0, period.months.length || 12);
   const prev = sumSummaries(prevMonths.map((ym) => monthSummary(data, ym)));
   const diff = cur.total - prev.total;
+  const shownTotal = useCountUp(cur.total);
   const monthCount = Math.max(1, period.months.length);
   const avg = cur.total / monthCount;
   const targetTotal = target * monthCount;
@@ -48,10 +51,10 @@ export function Dashboard({ go, onAdd, onOpenPay }: { go: (t: Tab) => void; onAd
 
       <div className="dash">
         <div className="dash-main">
-          <section className="card hero">
+          <section className="card hero hero-main">
             <div className="label">{isMonth ? '今月の支出合計' : `${period.year}年の支出合計`}</div>
-            <div className="big num">{formatYen(cur.total)}</div>
-            <div className={diff > 0 ? 'delta up' : 'delta down'}>
+            <div className="big num">{formatYen(shownTotal)}</div>
+            <div className={diff > 0 ? 'delta pill up' : 'delta pill down'}>
               {isMonth ? '前月比' : '前年同期比'} {diff >= 0 ? '+' : '−'}{formatYen(Math.abs(diff))}
             </div>
             {target > 0 && (
@@ -75,7 +78,7 @@ export function Dashboard({ go, onAdd, onOpenPay }: { go: (t: Tab) => void; onAd
 
           <section className="card">
             <h2>カテゴリ別</h2>
-            <CategoryBars data={categoryTotals(data, period.months)} />
+            <CategoryBars data={categoryTotals(data, period.months)} donut />
           </section>
 
           <section className="card">
@@ -176,7 +179,7 @@ export function Dashboard({ go, onAdd, onOpenPay }: { go: (t: Tab) => void; onAd
 
         </div>
       </div>
-      <button className="fab" onClick={onAdd} aria-label="支出を記録">+</button>
+      <button className="fab" onClick={onAdd} aria-label="支出を記録"><Icon name="plus" size={26} /></button>
     </div>
   );
 }

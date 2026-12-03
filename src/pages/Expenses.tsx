@@ -1,3 +1,4 @@
+import { CatBadge, Icon } from '../components/Icon';
 import { useEffect, useRef, useState } from 'react';
 import { useStore } from '../hooks/useStore';
 import { borrowedOf, categoryBreakdown, countedInMonths, expensesInMonths, paymentBreakdown, sortGroups, NO_PAYMENT_LABEL, type CategoryGroup, type LedgerItem } from '../lib/calc';
@@ -183,9 +184,10 @@ export function Expenses({ goSettings, draft, clearDraft, formRequested, clearFo
                 <li key={e.id} onClick={() => setEditing(e)} className="clickable">
                   <div className="row">
                     <span className="date">{md(e.date)}</span>
+                    <CatBadge name={e.category} size={34} />
                     <span className="grow">
-                      <span className="chip">{e.category}</span> {e.memo}
-                      {e.payment && <small> · {e.payment}</small>}
+                      <span className="ellipsis d-block">{e.memo || e.category}</span>
+                      <span className="sub-sub">{e.category}{e.payment && ` · ${e.payment}`}</span>
                     </span>
                     <b className={borrowedOf(e) >= e.amount ? 'num muted' : 'num'}>{formatYen(e.amount)}</b>
                   </div>
@@ -196,7 +198,7 @@ export function Expenses({ goSettings, draft, clearDraft, formRequested, clearFo
           )}
         </>
       )}
-      <button className="fab" onClick={() => setEditing('new')} aria-label="支出を記録">+</button>
+      <button className="fab" onClick={() => setEditing('new')} aria-label="支出を記録"><Icon name="plus" size={26} /></button>
 
       {editing && (
         <ExpenseForm
@@ -254,6 +256,7 @@ function CategoryCard({ group, share, onEdit, multi, defaultOpen, showCategory }
   return (
     <section className="card cat-card">
       <button className="cat-head" onClick={() => setOpen(!open)} aria-expanded={open}>
+        <CatBadge name={group.category} size={38} />
         <span className="grow">
           <span className="cat-name">{group.category}</span>
           <span className="cat-meta">

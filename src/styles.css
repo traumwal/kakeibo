@@ -1,37 +1,64 @@
 :root {
-  --bg: #f5f6f4;
+  /* テーマ「夜の銀行」: 濃紺〜緑のグラデーションの合計カード、すっきりした青みのグレー */
+  --bg: #eef1f5;
   --surface: #ffffff;
-  --text: #1c2321;
-  --muted: #66706c;
-  --border: #e2e5e3;
-  --grid: #eceeed;
-  --hover: rgba(15, 118, 110, 0.06);
-  --accent: #0f766e;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --grid: #edf1f6;
+  --hover: rgba(13, 148, 136, 0.08);
+  --accent: #0d9488;
   --accent-text: #ffffff;
   --c1: #0f766e;
-  --c2: #e0913a;
-  --owe: #c2410c;
-  --lent: #0f766e;
-  --danger: #b91c1c;
-  --radius: 14px;
+  --c2: #38bdf8;
+  --owe: #e11d48;
+  --lent: #0d9488;
+  --danger: #dc2626;
+  --radius: 18px;
+  --card-border: transparent;
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 14px 34px rgba(8, 47, 73, 0.4);
+  --hero-bg: linear-gradient(140deg, #0b1f33 0%, #0d3b4f 45%, #0f766e 100%);
+  --hero-text: #ffffff;
+  --hero-muted: rgba(226, 240, 255, 0.75);
+  --hero-track: rgba(255, 255, 255, 0.18);
+  --hero-pill: rgba(255, 255, 255, 0.14);
+  --hero-over: #fda4af;
+  --seg-bg: #e4e9f0;
+  --cat-s: 70%;
+  --cat-l: 52%;
+  --cat-gray-l: 70%;
+  --badge-s: 80%;
+  --badge-l: 94%;
+  --font-num: 'Inter Num', system-ui, -apple-system, sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #111514;
-    --surface: #1a201e;
-    --text: #e8ecea;
-    --muted: #9aa5a0;
-    --border: #2b3330;
-    --grid: #252c29;
-    --hover: rgba(94, 234, 212, 0.08);
-    --accent: #2bb3a3;
-    --accent-text: #08201d;
-    --c1: #2bb3a3;
-    --c2: #eaa45a;
-    --owe: #f08a5d;
-    --lent: #4fd1c0;
+    --bg: #0a111e;
+    --surface: #131c2b;
+    --text: #e6edf6;
+    --muted: #94a3b8;
+    --border: #223047;
+    --grid: #1c2739;
+    --hover: rgba(45, 212, 191, 0.1);
+    --accent: #2dd4bf;
+    --accent-text: #06201c;
+    --c1: #14b8a6;
+    --c2: #38bdf8;
+    --owe: #fb7185;
+    --lent: #2dd4bf;
     --danger: #f87171;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 20px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 14px 34px rgba(0, 0, 0, 0.5);
+    --hero-bg: linear-gradient(140deg, #0d2238 0%, #0f4256 45%, #11806f 100%);
+    --hero-over: #fda4af;
+    --seg-bg: #1c2739;
+    --cat-s: 65%;
+    --cat-l: 58%;
+    --cat-gray-l: 55%;
+    --badge-s: 45%;
+    --badge-l: 20%;
     color-scheme: dark;
   }
 }
@@ -340,4 +367,91 @@ legend { font-size: 0.85rem; color: var(--muted); padding: 0 4px; }
 
 @media (min-width: 1400px) {
   .dash { grid-template-columns: minmax(0, 1fr) 380px; }
+}
+
+/* ===== 見た目 (カードの影・合計カード・分類の色・アイコン・動き) ===== */
+.num { font-family: var(--font-num); font-feature-settings: 'tnum'; }
+.card, .tile { border-color: var(--card-border); box-shadow: var(--shadow); }
+.card { margin-bottom: 14px; }
+.tile { border-radius: 18px; transition: transform 0.15s ease; }
+.tile:hover { transform: translateY(-1px); }
+.btn { border-radius: 12px; }
+.btn.primary { box-shadow: 0 2px 8px color-mix(in srgb, var(--accent) 35%, transparent); }
+.icon { display: block; }
+.d-block { display: block; }
+.row-inline { display: inline-flex; align-items: center; gap: 8px; }
+input:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+.modal { border-radius: 24px 24px 0 0; }
+@media (min-width: 600px) { .modal { border-radius: 24px; } }
+
+/* 切り替えボタンは、選んだものが白く浮く形 */
+.seg, .period-toggle, .view-toggle, .pay-basis, .sort-row .seg { background: var(--seg-bg); border: none; padding: 3px; gap: 3px; border-radius: 12px; }
+.seg button { border-radius: 9px; color: var(--muted); }
+.seg button + button { border-left: none; }
+.seg button.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
+
+/* 月の前後ボタン */
+.month-nav .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; padding: 0; border-radius: 50%; color: var(--text); background: var(--surface); box-shadow: var(--shadow); }
+
+/* ホームの合計カード */
+.hero-main { position: relative; overflow: hidden; background: var(--hero-bg); color: var(--hero-text); border: none; box-shadow: var(--shadow-lg); padding: 20px 22px; }
+.hero-main::after { content: ''; position: absolute; right: -60px; top: -70px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.18), transparent 70%); pointer-events: none; }
+.hero-main .label, .hero-main .note, .hero-main .target-line { color: var(--hero-muted); }
+.hero-main .target-line b { color: var(--hero-text); }
+.hero-main .target-line .over, .hero-main .target-line b.over { color: var(--hero-over); }
+.hero-main .hbar-track { background: var(--hero-track); }
+.hero-main .hbar-fill, .hero-main .hbar-fill.over { background: var(--hero-text); }
+.hero-main .big { font-size: 2.4rem; margin: 2px 0 6px; }
+.hero-main .split { border-top: 1px solid var(--hero-track); padding-top: 12px; margin-top: 14px; }
+.hero-main .split > div > b { font-size: 1.15rem; }
+.hero-main .dot { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.75); }
+.delta.pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.8rem; }
+.delta.pill.up { background: color-mix(in srgb, var(--owe) 14%, transparent); }
+.delta.pill.down { background: color-mix(in srgb, var(--lent) 14%, transparent); }
+.hero-main .delta.pill { background: var(--hero-pill); color: var(--hero-text); }
+
+/* 分類のバッジとグラフ */
+.cat-badge { display: inline-flex; align-items: center; justify-content: center; flex: none; border-radius: 32%; line-height: 1; background: hsl(var(--h) var(--badge-s) var(--badge-l)); }
+.cat-badge.neutral { background: hsl(0 0% var(--badge-l)); }
+.cat-overview { display: grid; gap: 18px; }
+.donut { position: relative; width: 180px; height: 180px; margin: 4px auto 0; }
+.donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
+.donut-center .donut-label { font-size: 0.75rem; color: var(--muted); }
+.donut-center b { font-size: 1.2rem; }
+@media (min-width: 600px) {
+  .cat-overview { grid-template-columns: 180px minmax(0, 1fr); align-items: center; gap: 28px; }
+}
+.hbar-row { display: flex; align-items: center; gap: 12px; }
+.hbar-track { height: 8px; border-radius: 4px; }
+.hbar-stack, .hbar-fill { border-radius: 4px; }
+.share { color: var(--muted); font-size: 0.75rem; margin-left: 2px; }
+.legend { margin: 14px 0 0; }
+.cat-head { gap: 12px; }
+.list.expenses .row { gap: 12px; }
+.list.expenses .settle { margin-left: 96px; }
+.sub-group-head { align-items: center; }
+
+/* タブバー: すりガラス、選んでいるタブはアイコンの後ろに色 */
+.tabbar { background: color-mix(in srgb, var(--surface) 82%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.tabbar .tab-icon { display: flex; align-items: center; justify-content: center; padding: 3px 16px; border-radius: 999px; transition: background 0.2s; }
+.tabbar button.on .tab-icon { background: var(--hover); }
+.fab { display: flex; align-items: center; justify-content: center; border-radius: 20px; background: var(--hero-bg); color: var(--hero-text); box-shadow: var(--shadow-lg); }
+.fab:active { transform: scale(0.96); }
+.side-brand { align-items: center; gap: 10px; }
+.brand-mark { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 10px; background: var(--hero-bg); color: var(--hero-text); }
+.side-add { gap: 8px; }
+
+/* 画面を切り替えたときに、ふわっと出す */
+main > .page { animation: page-in 0.28s ease both; }
+@keyframes page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  main > .page { animation: none; }
+  .tile, .switch, .switch .knob { transition: none; }
+}
+@media (min-width: 960px) {
+  .tabbar { background: var(--surface); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .side-brand { display: flex; }
+  .tabbar .tab-icon { padding: 0; width: auto; background: none !important; }
+  .tabbar .side-add { display: flex; }
+  .fab { display: none; }
 }

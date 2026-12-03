@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { addMonths, formatYm, today, ymOf } from '../lib/date';
 import { monthsOfYear } from '../lib/calc';
+import { Icon } from './Icon';
 
 export type PeriodKind = 'month' | 'year';
 
@@ -46,9 +47,9 @@ export function PeriodNav({ period, actions, suffix = '' }: { period: PeriodStat
   return (
     <>
       <div className="month-nav">
-        <button className="icon-btn" onClick={() => actions.move(-1)} aria-label={`前の${unit}`}>‹</button>
+        <button className="icon-btn" onClick={() => actions.move(-1)} aria-label={`前の${unit}`}><Icon name="left" size={22} /></button>
         <h1>{period.label}{suffix}</h1>
-        <button className="icon-btn" onClick={() => actions.move(1)} aria-label={`次の${unit}`}>›</button>
+        <button className="icon-btn" onClick={() => actions.move(1)} aria-label={`次の${unit}`}><Icon name="right" size={22} /></button>
       </div>
       <div className="seg two period-toggle">
         <button className={period.kind === 'month' ? 'on' : ''} aria-pressed={period.kind === 'month'} onClick={() => actions.setKind('month')}>月</button>

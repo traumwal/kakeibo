@@ -8,15 +8,16 @@ import { Settings } from './pages/Settings';
 import { FxUpdater } from './components/FxUpdater';
 import { isPayLink, parsePayParams, type PayDraft } from './lib/quickadd';
 import { loadOpenOnLaunch, RESUME_AFTER_MS } from './lib/launch';
+import { Icon, type IconName } from './components/Icon';
 
 export type Tab = 'home' | 'subs' | 'expenses' | 'friends' | 'settings';
 
-const TABS: { id: Tab; label: string; icon: string }[] = [
-  { id: 'home', label: 'ホーム', icon: '▤' },
-  { id: 'subs', label: 'サブスク', icon: '↻' },
-  { id: 'expenses', label: '記録', icon: '✎' },
-  { id: 'friends', label: '貸し借り', icon: '⇄' },
-  { id: 'settings', label: '設定', icon: '⚙' },
+const TABS: { id: Tab; label: string; icon: IconName }[] = [
+  { id: 'home', label: 'ホーム', icon: 'home' },
+  { id: 'subs', label: 'サブスク', icon: 'repeat' },
+  { id: 'expenses', label: '記録', icon: 'pencil' },
+  { id: 'friends', label: '貸し借り', icon: 'users' },
+  { id: 'settings', label: '設定', icon: 'settings' },
 ];
 
 export default function App() {
@@ -60,7 +61,7 @@ export default function App() {
       <FxUpdater />
       {notice && <div className="toast" role="status" onClick={() => setNotice(null)}>{notice}</div>}
       {saveError && <div className="banner">データを保存できませんでした(プライベートブラウズや容量不足の可能性があります)</div>}
-      <main>
+      <main key={tab}>
         {tab === 'home' && <Dashboard go={setTab} onAdd={openForm} onOpenPay={(d) => { setDraft(d); setTab('expenses'); window.scrollTo(0, 0); }} />}
         {tab === 'subs' && <Subscriptions />}
         {tab === 'expenses' && <Expenses draft={draft} clearDraft={() => setDraft(null)} formRequested={formRequested} clearFormRequest={() => setFormRequested(false)} goSettings={() => { setTab('settings'); window.scrollTo(0, 0); }} />}
@@ -68,14 +69,14 @@ export default function App() {
         {tab === 'settings' && <Settings />}
       </main>
       <nav className="tabbar">
-        <div className="side-brand" aria-hidden>kakeibo</div>
+        <div className="side-brand" aria-hidden><span className="brand-mark"><Icon name="wallet" size={18} /></span>kakeibo</div>
         {TABS.map((t) => (
           <button key={t.id} className={tab === t.id ? 'on' : ''} onClick={() => { setTab(t.id); window.scrollTo(0, 0); }}>
-            <span className="tab-icon" aria-hidden>{t.icon}</span>
+            <span className="tab-icon"><Icon name={t.icon} size={22} /></span>
             {t.label}
           </button>
         ))}
-        <button className="btn primary side-add" onClick={() => { openForm(); window.scrollTo(0, 0); }}>+ 支出を記録</button>
+        <button className="btn primary side-add" onClick={() => { openForm(); window.scrollTo(0, 0); }}><Icon name="plus" size={18} />支出を記録</button>
       </nav>
     </div>
   );
