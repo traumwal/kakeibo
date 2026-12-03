@@ -1,64 +1,83 @@
 :root {
-  /* テーマ「夜の銀行」: 濃紺〜緑のグラデーションの合計カード、すっきりした青みのグレー */
-  --bg: #eef1f5;
+  /* テーマ「雲の上のビル」: 夜明けの空、雲、すりガラスのカード、雲から突き出た高層ビル */
+  --bg: #dbe9fb;
   --surface: #ffffff;
-  --text: #0f172a;
-  --muted: #64748b;
-  --border: #e2e8f0;
-  --grid: #edf1f6;
-  --hover: rgba(13, 148, 136, 0.08);
-  --accent: #0d9488;
+  --glass: rgba(255, 255, 255, 0.68);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --text: #18264a;
+  --muted: #5b6886;
+  --border: #dbe3f0;
+  --grid: rgba(120, 145, 190, 0.16);
+  --hover: rgba(59, 111, 216, 0.08);
+  --accent: #3563d4;
   --accent-text: #ffffff;
-  --c1: #0f766e;
-  --c2: #38bdf8;
-  --owe: #e11d48;
-  --lent: #0d9488;
-  --danger: #dc2626;
-  --radius: 18px;
-  --card-border: transparent;
-  --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.06);
-  --shadow-lg: 0 14px 34px rgba(8, 47, 73, 0.4);
-  --hero-bg: linear-gradient(140deg, #0b1f33 0%, #0d3b4f 45%, #0f766e 100%);
+  --c1: #3563d4;
+  --c2: #f2a46b;
+  --owe: #d9465f;
+  --lent: #2a8f87;
+  --danger: #d43c4f;
+  --radius: 22px;
+  --card-border: var(--glass-border);
+  --shadow: 0 1px 2px rgba(40, 70, 130, 0.05), 0 10px 30px rgba(40, 70, 130, 0.1);
+  --shadow-lg: 0 18px 40px rgba(37, 72, 160, 0.35);
+  --sky: radial-gradient(ellipse 45% 9% at 12% 78%, rgba(255, 255, 255, 0.95), transparent 70%),
+    radial-gradient(ellipse 38% 7% at 85% 64%, rgba(255, 255, 255, 0.85), transparent 70%),
+    radial-gradient(ellipse 30% 6% at 60% 90%, rgba(255, 255, 255, 0.9), transparent 70%),
+    radial-gradient(ellipse 28% 5% at 30% 30%, rgba(255, 255, 255, 0.55), transparent 70%),
+    radial-gradient(circle at 88% 6%, rgba(255, 226, 190, 0.7), transparent 28%),
+    linear-gradient(180deg, #9cc4f7 0%, #c9defb 30%, #eaf2fd 62%, #fcefe4 100%);
+  --hero-bg: linear-gradient(165deg, #1d3c8f 0%, #3563d4 55%, #79a6f2 100%);
   --hero-text: #ffffff;
-  --hero-muted: rgba(226, 240, 255, 0.75);
-  --hero-track: rgba(255, 255, 255, 0.18);
-  --hero-pill: rgba(255, 255, 255, 0.14);
-  --hero-over: #fda4af;
-  --seg-bg: #e4e9f0;
-  --cat-s: 70%;
-  --cat-l: 52%;
-  --cat-gray-l: 70%;
+  --hero-muted: rgba(235, 243, 255, 0.85);
+  --hero-track: rgba(255, 255, 255, 0.25);
+  --hero-pill: rgba(255, 255, 255, 0.18);
+  --hero-over: #ffd2c2;
+  --hero-glow: rgba(255, 214, 170, 0.45);
+  --skyline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 140' preserveAspectRatio='xMaxYMax meet'%3E%3Cdefs%3E%3Cfilter id='b' x='-20%25' y='-50%25' width='140%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='3'/%3E%3C/filter%3E%3C/defs%3E%3Cg fill='white' fill-opacity='0.16'%3E%3Crect x='30' y='62' width='16' height='78' rx='1.5'/%3E%3Crect x='50' y='30' width='20' height='110' rx='1.5'/%3E%3Crect x='74' y='48' width='16' height='92' rx='1.5'/%3E%3Crect x='94' y='12' width='24' height='128' rx='1.5'/%3E%3Crect x='122' y='52' width='18' height='88' rx='1.5'/%3E%3Crect x='144' y='34' width='14' height='106' rx='1.5'/%3E%3Crect x='162' y='66' width='24' height='74' rx='1.5'/%3E%3Crect x='105' y='-6' width='2' height='18'/%3E%3Crect x='59' y='16' width='2' height='14'/%3E%3C/g%3E%3Cg fill='white' fill-opacity='0.12'%3E%3Crect x='33' y='70' width='10' height='1.2'/%3E%3Crect x='33' y='79' width='10' height='1.2'/%3E%3Crect x='33' y='88' width='10' height='1.2'/%3E%3Crect x='33' y='97' width='10' height='1.2'/%3E%3Crect x='33' y='106' width='10' height='1.2'/%3E%3Crect x='33' y='115' width='10' height='1.2'/%3E%3Crect x='53' y='38' width='14' height='1.2'/%3E%3Crect x='53' y='47' width='14' height='1.2'/%3E%3Crect x='53' y='56' width='14' height='1.2'/%3E%3Crect x='53' y='65' width='14' height='1.2'/%3E%3Crect x='53' y='74' width='14' height='1.2'/%3E%3Crect x='53' y='83' width='14' height='1.2'/%3E%3Crect x='53' y='92' width='14' height='1.2'/%3E%3Crect x='53' y='101' width='14' height='1.2'/%3E%3Crect x='53' y='110' width='14' height='1.2'/%3E%3Crect x='77' y='56' width='10' height='1.2'/%3E%3Crect x='77' y='65' width='10' height='1.2'/%3E%3Crect x='77' y='74' width='10' height='1.2'/%3E%3Crect x='77' y='83' width='10' height='1.2'/%3E%3Crect x='77' y='92' width='10' height='1.2'/%3E%3Crect x='77' y='101' width='10' height='1.2'/%3E%3Crect x='77' y='110' width='10' height='1.2'/%3E%3Crect x='97' y='20' width='18' height='1.2'/%3E%3Crect x='97' y='29' width='18' height='1.2'/%3E%3Crect x='97' y='38' width='18' height='1.2'/%3E%3Crect x='97' y='47' width='18' height='1.2'/%3E%3Crect x='97' y='56' width='18' height='1.2'/%3E%3Crect x='97' y='65' width='18' height='1.2'/%3E%3Crect x='97' y='74' width='18' height='1.2'/%3E%3Crect x='97' y='83' width='18' height='1.2'/%3E%3Crect x='97' y='92' width='18' height='1.2'/%3E%3Crect x='97' y='101' width='18' height='1.2'/%3E%3Crect x='97' y='110' width='18' height='1.2'/%3E%3Crect x='125' y='60' width='12' height='1.2'/%3E%3Crect x='125' y='69' width='12' height='1.2'/%3E%3Crect x='125' y='78' width='12' height='1.2'/%3E%3Crect x='125' y='87' width='12' height='1.2'/%3E%3Crect x='125' y='96' width='12' height='1.2'/%3E%3Crect x='125' y='105' width='12' height='1.2'/%3E%3Crect x='125' y='114' width='12' height='1.2'/%3E%3Crect x='147' y='42' width='8' height='1.2'/%3E%3Crect x='147' y='51' width='8' height='1.2'/%3E%3Crect x='147' y='60' width='8' height='1.2'/%3E%3Crect x='147' y='69' width='8' height='1.2'/%3E%3Crect x='147' y='78' width='8' height='1.2'/%3E%3Crect x='147' y='87' width='8' height='1.2'/%3E%3Crect x='147' y='96' width='8' height='1.2'/%3E%3Crect x='147' y='105' width='8' height='1.2'/%3E%3Crect x='147' y='114' width='8' height='1.2'/%3E%3Crect x='165' y='74' width='18' height='1.2'/%3E%3Crect x='165' y='83' width='18' height='1.2'/%3E%3Crect x='165' y='92' width='18' height='1.2'/%3E%3Crect x='165' y='101' width='18' height='1.2'/%3E%3Crect x='165' y='110' width='18' height='1.2'/%3E%3C/g%3E%3Cg fill='white' fill-opacity='0.4' filter='url%28%23b%29'%3E%3Cellipse cx='10' cy='112' rx='40' ry='14'/%3E%3Cellipse cx='70' cy='106' rx='46' ry='16'/%3E%3Cellipse cx='140' cy='110' rx='44' ry='15'/%3E%3Cellipse cx='195' cy='104' rx='40' ry='16'/%3E%3C/g%3E%3Cg fill='white' fill-opacity='0.7' filter='url%28%23b%29'%3E%3Cellipse cx='0' cy='128' rx='46' ry='16'/%3E%3Cellipse cx='60' cy='124' rx='50' ry='18'/%3E%3Cellipse cx='125' cy='128' rx='48' ry='17'/%3E%3Cellipse cx='190' cy='122' rx='46' ry='18'/%3E%3Crect x='-10' y='130' width='220' height='20'/%3E%3C/g%3E%3C/svg%3E");
+  --seg-bg: rgba(255, 255, 255, 0.55);
+  --cat-s: 68%;
+  --cat-l: 58%;
+  --cat-gray-l: 72%;
   --badge-s: 80%;
-  --badge-l: 94%;
+  --badge-l: 93%;
   --font-num: 'Inter Num', system-ui, -apple-system, sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
+  /* 夜: 雲の上の星空と、灯りのついたビル */
   :root:not([data-theme='light']) {
-    --bg: #0a111e;
-    --surface: #131c2b;
-    --text: #e6edf6;
-    --muted: #94a3b8;
-    --border: #223047;
-    --grid: #1c2739;
-    --hover: rgba(45, 212, 191, 0.1);
-    --accent: #2dd4bf;
-    --accent-text: #06201c;
-    --c1: #14b8a6;
-    --c2: #38bdf8;
-    --owe: #fb7185;
-    --lent: #2dd4bf;
-    --danger: #f87171;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 20px rgba(0, 0, 0, 0.3);
-    --shadow-lg: 0 14px 34px rgba(0, 0, 0, 0.5);
-    --hero-bg: linear-gradient(140deg, #0d2238 0%, #0f4256 45%, #11806f 100%);
-    --hero-over: #fda4af;
-    --seg-bg: #1c2739;
+    --bg: #0b1430;
+    --surface: #17213f;
+    --glass: rgba(26, 37, 72, 0.62);
+    --glass-border: rgba(140, 170, 255, 0.14);
+    --text: #e7edfb;
+    --muted: #9aa8c7;
+    --border: #2a3760;
+    --grid: rgba(150, 175, 230, 0.14);
+    --hover: rgba(120, 160, 255, 0.12);
+    --accent: #7da2ff;
+    --accent-text: #0b1430;
+    --c1: #6f95ff;
+    --c2: #f5b17e;
+    --owe: #ff8197;
+    --lent: #5fd3c6;
+    --danger: #ff7a8a;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.5);
+    --sky: radial-gradient(1px 1px at 12% 8%, #fff, transparent), radial-gradient(1px 1px at 32% 18%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 58% 6%, #fff, transparent), radial-gradient(1px 1px at 76% 22%, #fff, transparent),
+      radial-gradient(1px 1px at 90% 12%, #fff, transparent), radial-gradient(1.5px 1.5px at 44% 32%, rgba(255, 255, 255, 0.8), transparent),
+      radial-gradient(ellipse 45% 8% at 15% 82%, rgba(120, 140, 200, 0.35), transparent 70%),
+      radial-gradient(ellipse 38% 7% at 85% 70%, rgba(120, 140, 200, 0.28), transparent 70%),
+      linear-gradient(180deg, #070d22 0%, #0f1b42 55%, #233062 100%);
+    --hero-bg: linear-gradient(165deg, #121f52 0%, #2541a3 60%, #4d74d8 100%);
+    --hero-glow: rgba(160, 190, 255, 0.25);
+    --seg-bg: rgba(255, 255, 255, 0.08);
     --cat-s: 65%;
-    --cat-l: 58%;
+    --cat-l: 62%;
     --cat-gray-l: 55%;
     --badge-s: 45%;
-    --badge-l: 20%;
+    --badge-l: 22%;
     color-scheme: dark;
   }
 }
@@ -454,4 +473,19 @@ main > .page { animation: page-in 0.28s ease both; }
   .tabbar .tab-icon { padding: 0; width: auto; background: none !important; }
   .tabbar .side-add { display: flex; }
   .fab { display: none; }
+}
+
+/* ===== テーマ「雲の上のビル」 ===== */
+.app::before { content: ''; position: fixed; inset: 0; z-index: -1; background: var(--sky); pointer-events: none; }
+.card, .tile, .month-nav .icon-btn { background: var(--glass); backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2); }
+.seg button.on { background: var(--surface); }
+.hero-main { background: var(--hero-bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.hero-main::after { right: -40px; top: -60px; width: 240px; height: 240px; background: radial-gradient(circle, var(--hero-glow), transparent 68%); }
+.hero-main::before { content: ''; position: absolute; right: 0; bottom: 0; width: 52%; height: 100%; background: var(--skyline) no-repeat right bottom / contain; pointer-events: none; -webkit-mask-image: linear-gradient(to right, transparent, #000 35%); mask-image: linear-gradient(to right, transparent, #000 35%); }
+.hero-main > * { position: relative; z-index: 1; }
+.hero-main { padding-bottom: 34px; }
+.hero-main .split > div > b { text-shadow: 0 1px 8px rgba(20, 40, 110, 0.35); }
+.tabbar { background: var(--glass); border-color: var(--glass-border); }
+@media (min-width: 960px) {
+  .tabbar { background: var(--glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
 }
