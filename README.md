@@ -60,7 +60,9 @@ npm run build    # 本番ビルド (dist/)
 
 ## クラウド同期 (Supabase)
 
-ログインしている間は、データがクラウドにも保存され、同じメールアドレスでログインした端末どうしで自動で同期されます。
+ログインしている間は、データがクラウドにも保存され、同じログインID(またはメールアドレス)とパスワードでログインした端末どうしで自動で同期されます。スマホのホーム画面のアプリと Safari、PC のブラウザなど、どの端末・ブラウザでも同じIDでログインすれば同じデータになります。
+
+ログインIDは好きな半角英数字(3〜32文字)で作れます。Supabase の認証にはメールアドレスが必要なため、内部では `<ID>@kakeibo.invalid`(どこにも届かない決まりのドメイン)として登録し、メールは送られません。前からメールアドレスで登録している場合は、ログインIDの欄にメールアドレスを入れればそのまま使えます。
 オフラインでも今まで通り使え、つながったときにまとめて同期します。2台で別々に編集しても、項目ごとにマージされます(同じ項目を両方で編集した場合は、後から同期した端末の内容が残ります)。
 
 Supabase の URL とキーを設定しないでビルドした場合は、今まで通り端末の中だけで動きます。
@@ -69,8 +71,9 @@ Supabase の URL とキーを設定しないでビルドした場合は、今ま
 
 1. [Supabase](https://supabase.com) でプロジェクトを作る
 2. SQL Editor で [`supabase/schema.sql`](supabase/schema.sql) を実行する(本人のデータしか読み書きできない設定 = RLS つき)
-3. Authentication → URL Configuration の Site URL / Redirect URLs に公開 URL(例: `https://<user>.github.io/kakeibo/`)と `http://localhost:5173/` を追加する(新規登録時の確認メールのリンク先になります)
-4. Project Settings → API の **Project URL** と **anon public key** を設定する
+3. Authentication → Sign In / Providers → Email で **Confirm email をオフ** にする(ログインIDで登録するのに必要です。メールアドレスで登録する人だけなら不要)
+4. Authentication → URL Configuration の Site URL / Redirect URLs に公開 URL(例: `https://<user>.github.io/kakeibo/`)と `http://localhost:5173/` を追加する(新規登録時の確認メールのリンク先になります)
+5. Project Settings → API の **Project URL** と **anon public key** を設定する
    - ローカル: `.env.example` を `.env.local` にコピーして値を入れる
    - GitHub Pages: リポジトリの Settings → Secrets and variables → Actions に `VITE_SUPABASE_URL` と `VITE_SUPABASE_ANON_KEY` を登録する
 
