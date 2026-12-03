@@ -4,6 +4,7 @@ import { registerSW } from 'virtual:pwa-register';
 import App from './App';
 import { StoreProvider } from './hooks/useStore';
 import './styles.css';
+import './fonts';
 
 registerSW({ immediate: true });
 
