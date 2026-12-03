@@ -9,7 +9,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icon.svg'],
+      includeAssets: ['favicon-32.png', 'favicon-64.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'],
       workbox: {
         // サービスのロゴ (favicon) はオフラインでも表示できるようにキャッシュする
         runtimeCaching: [
@@ -30,10 +30,13 @@ export default defineConfig({
         description: 'サブスクと単発支出をまとめて見える化する家計簿',
         lang: 'ja',
         theme_color: '#c3b1ec',
-        background_color: '#ffffff',
+        background_color: '#2e2463',
         display: 'standalone',
         icons: [
-          { src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' },
+          { src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          // 背景が端まで続く絵なので、Android の丸や角丸に切り抜かれても夕日が残る
+          { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
     }),
