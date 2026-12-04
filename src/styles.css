@@ -511,7 +511,7 @@ main > .page { animation: page-in 0.28s ease both; }
 }
 
 /* PC のホーム: スクロールしなくても1画面に収める
-   上の段: 合計カードとカテゴリ別 / 下の段: 推移を横いっぱいに / 右: お知らせ(多ければ中だけスクロール) */
+   上の段: 合計カード・カテゴリ別・お知らせ(多ければ中だけスクロール) / 下の段: 推移を横いっぱいに */
 @media (min-width: 960px) and (min-height: 620px) {
   .page.page-wide.home { max-width: 1560px; }
   .page.home { height: 100vh; display: flex; flex-direction: column; padding-top: 20px; padding-bottom: 20px; }
@@ -520,13 +520,15 @@ main > .page { animation: page-in 0.28s ease both; }
   .period-row .period-toggle { margin: 0; width: 140px; }
   .home .dash { flex: 1; min-height: 0; display: grid; gap: 16px; align-items: stretch;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 280px; grid-template-rows: auto minmax(220px, 1fr);
-    grid-template-areas: 'hero cat side' 'trend trend side'; }
+    grid-template-areas: 'hero cat side' 'trend trend trend'; }
   .home .dash-main { display: contents; }
   .home .dash-main > .card { margin: 0; }
   .home .hero-main { grid-area: hero; }
   .home .card-cat { grid-area: cat; }
   .home .card-trend { grid-area: trend; }
-  .home .dash-side { grid-area: side; position: static; overflow-y: auto; min-height: 0; padding: 0 4px 4px; margin: 0 -4px; }
+  /* お知らせは上の段の右に収める (高さは合計カードに合わせ、多いときは中だけスクロール) */
+  .home .dash-side { grid-area: side; position: static; overflow-y: auto; min-height: 0; contain: size; padding: 0 4px 4px; margin: 0 -4px; }
+  .home .dash-side .tiles { margin-bottom: 12px; }
 
   /* 合計カード: 上の段の左。縦に並べて、少しだけ詰める */
   .home .hero-main { padding: 18px 22px 26px; }
