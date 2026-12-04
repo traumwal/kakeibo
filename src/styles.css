@@ -511,7 +511,7 @@ main > .page { animation: page-in 0.28s ease both; }
 }
 
 /* PC のホーム: スクロールしなくても1画面に収める
-   上の段: 合計カード・カテゴリ別・お知らせ(多ければ中だけスクロール) / 下の段: 推移を横いっぱいに */
+   上の段: 合計カード・推移・お知らせ(多ければ中だけスクロール) / 下の段: カテゴリ別を横いっぱいに */
 @media (min-width: 960px) and (min-height: 620px) {
   .page.page-wide.home { max-width: 1560px; }
   .page.home { height: 100vh; display: flex; flex-direction: column; padding-top: 20px; padding-bottom: 20px; }
@@ -519,8 +519,8 @@ main > .page { animation: page-in 0.28s ease both; }
   .period-row .month-nav { margin: 0; }
   .period-row .period-toggle { margin: 0; width: 140px; }
   .home .dash { flex: 1; min-height: 0; display: grid; gap: 16px; align-items: stretch;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 280px; grid-template-rows: auto minmax(220px, 1fr);
-    grid-template-areas: 'hero cat side' 'trend trend trend'; }
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) 280px; grid-template-rows: minmax(250px, 1fr) auto;
+    grid-template-areas: 'hero trend side' 'cat cat cat'; }
   .home .dash-main { display: contents; }
   .home .dash-main > .card { margin: 0; }
   .home .hero-main { grid-area: hero; }
@@ -531,7 +531,8 @@ main > .page { animation: page-in 0.28s ease both; }
   .home .dash-side .tiles { margin-bottom: 12px; }
 
   /* 合計カード: 上の段の左。縦に並べて、少しだけ詰める */
-  .home .hero-main { padding: 18px 22px 26px; }
+  .home .hero-main { padding: 18px 22px 26px; display: flex; flex-direction: column; justify-content: center; }
+  .home .hero-main .delta.pill { align-self: flex-start; }
   .home .hero-main .big { font-size: 2.2rem; margin: 0 0 4px; }
   .home .hero-main .split { margin-top: 12px; padding-top: 10px; flex-wrap: nowrap; }
   .home .hero-main .split > div { flex: 1 1 0; min-width: 0; white-space: nowrap; }
@@ -539,22 +540,23 @@ main > .page { animation: page-in 0.28s ease both; }
 
   /* カテゴリ別: 小さめのドーナツと、多いときは中だけスクロールする棒グラフ */
   .home .card-cat, .home .card-trend { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
-  /* 上の段の高さは合計カードに合わせる (カテゴリ別は高さを主張せず、はみ出す分は中でスクロール) */
-  .home .card-cat { contain: size; }
-  .home .card-cat .cat-overview { flex: 1; min-height: 0; grid-template-columns: 120px minmax(0, 1fr); gap: 18px; }
-  .home .card-cat .donut { width: 120px; height: 120px; margin: 0; }
-  .home .card-cat .donut-center b { font-size: 0.95rem; }
+  /* 下の段のカテゴリ別は中身の高さだけ使う (多いときは高さを抑えて中でスクロール)。残りの高さは上の段に回す */
+  .home .card-trend { contain: size; }
+  .home .card-cat { max-height: 42vh; }
+  .home .card-cat .cat-overview { flex: 1; min-height: 0; grid-template-columns: 150px minmax(0, 1fr); gap: 32px; }
+  .home .card-cat .donut { width: 150px; height: 150px; margin: 0; }
+  .home .card-cat .donut-center b { font-size: 1.05rem; }
   .home .card-cat .cat-bars { max-height: 100%; overflow-y: auto; padding-right: 4px; }
-  .home .card-cat .hbars { gap: 10px; grid-template-columns: minmax(0, 1fr); }
+  /* 下の段は横に広いので、棒グラフを複数列に並べる */
+  .home .card-cat .hbars { gap: 12px 28px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
   .home .card-cat .hbar-head > span:first-child { flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; margin-right: 8px; }
   .home .card-cat .hbar-head > span:last-child { flex: none; white-space: nowrap; }
   .home .card-cat .legend { font-size: 0.75rem; }
-  .home .card-trend .chart { flex: 1; min-height: 160px; height: auto; }
+  .home .card-trend .chart { flex: 1; min-height: 0; height: auto; }
 }
 @media (min-width: 960px) and (max-width: 1360px) and (min-height: 620px) {
-  .home .card-cat .cat-overview { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; }
-  .home .card-cat .donut { width: 96px; height: 96px; }
-  .home .card-cat .donut-center .donut-label { display: none; }
-  .home .card-cat .donut-center b { font-size: 0.78rem; }
+  .home .card-cat .cat-overview { grid-template-columns: 120px minmax(0, 1fr); gap: 24px; }
+  .home .card-cat .donut { width: 120px; height: 120px; }
+  .home .card-cat .donut-center b { font-size: 0.9rem; }
   .home .hero-main::before { width: 92px; height: 92px; }
 }
