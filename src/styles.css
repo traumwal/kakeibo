@@ -511,15 +511,16 @@ main > .page { animation: page-in 0.28s ease both; }
 }
 
 /* PC のホーム: スクロールしなくても1画面に収める
-   上: 月の切り替え / 中: 合計カード(横長) / 下: カテゴリ別と推移を左右に / 右: お知らせ(多ければ中だけスクロール) */
+   上の段: 合計カードとカテゴリ別 / 下の段: 推移を横いっぱいに / 右: お知らせ(多ければ中だけスクロール) */
 @media (min-width: 960px) and (min-height: 620px) {
+  .page.page-wide.home { max-width: 1560px; }
   .page.home { height: 100vh; display: flex; flex-direction: column; padding-top: 20px; padding-bottom: 20px; }
   .period-row { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; flex: none; }
   .period-row .month-nav { margin: 0; }
   .period-row .period-toggle { margin: 0; width: 140px; }
   .home .dash { flex: 1; min-height: 0; display: grid; gap: 16px; align-items: stretch;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) 280px; grid-template-rows: auto minmax(0, 1fr);
-    grid-template-areas: 'hero hero side' 'cat trend side'; }
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 280px; grid-template-rows: auto minmax(220px, 1fr);
+    grid-template-areas: 'hero cat side' 'trend trend side'; }
   .home .dash-main { display: contents; }
   .home .dash-main > .card { margin: 0; }
   .home .hero-main { grid-area: hero; }
@@ -527,24 +528,31 @@ main > .page { animation: page-in 0.28s ease both; }
   .home .card-trend { grid-area: trend; }
   .home .dash-side { grid-area: side; position: static; overflow-y: auto; min-height: 0; padding: 0 4px 4px; margin: 0 -4px; }
 
-  /* 合計カード: 横長なので、合計と内訳を左右に並べる */
-  .home .hero-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; align-content: center; padding: 18px 24px 26px; }
-  .home .hero-main > :not(.sparkles) { grid-column: 1; }
+  /* 合計カード: 上の段の左。縦に並べて、少しだけ詰める */
+  .home .hero-main { padding: 18px 22px 26px; }
   .home .hero-main .big { font-size: 2.2rem; margin: 0 0 4px; }
-  .home .hero-main .delta.pill { justify-self: start; }
-  .home .hero-main .split { grid-column: 2; grid-row: 1 / span 4; align-self: center; border-top: none; padding-top: 0; margin-top: 0; flex-direction: column; gap: 10px; padding-right: 150px; }
-  .home .hero-main .split > div { flex: none; }
-  .home .hero-main::before { width: 120px; height: 120px; right: 28px; top: 50%; margin-top: -60px; }
+  .home .hero-main .split { margin-top: 12px; padding-top: 10px; flex-wrap: nowrap; }
+  .home .hero-main .split > div { flex: 1 1 0; min-width: 0; white-space: nowrap; }
+  .home .hero-main::before { width: 112px; height: 112px; right: 22px; top: 22px; }
 
   /* カテゴリ別: 小さめのドーナツと、多いときは中だけスクロールする棒グラフ */
   .home .card-cat, .home .card-trend { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+  /* 上の段の高さは合計カードに合わせる (カテゴリ別は高さを主張せず、はみ出す分は中でスクロール) */
+  .home .card-cat { contain: size; }
   .home .card-cat .cat-overview { flex: 1; min-height: 0; grid-template-columns: 120px minmax(0, 1fr); gap: 18px; }
   .home .card-cat .donut { width: 120px; height: 120px; margin: 0; }
   .home .card-cat .donut-center b { font-size: 0.95rem; }
   .home .card-cat .cat-bars { max-height: 100%; overflow-y: auto; padding-right: 4px; }
-  .home .card-cat .hbars { gap: 10px; }
-  .home .card-cat .hbar-head > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; margin-right: 8px; }
-  .home .card-cat .hbar-head > span:last-child { white-space: nowrap; }
+  .home .card-cat .hbars { gap: 10px; grid-template-columns: minmax(0, 1fr); }
+  .home .card-cat .hbar-head > span:first-child { flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; margin-right: 8px; }
+  .home .card-cat .hbar-head > span:last-child { flex: none; white-space: nowrap; }
   .home .card-cat .legend { font-size: 0.75rem; }
   .home .card-trend .chart { flex: 1; min-height: 160px; height: auto; }
+}
+@media (min-width: 960px) and (max-width: 1360px) and (min-height: 620px) {
+  .home .card-cat .cat-overview { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; }
+  .home .card-cat .donut { width: 96px; height: 96px; }
+  .home .card-cat .donut-center .donut-label { display: none; }
+  .home .card-cat .donut-center b { font-size: 0.78rem; }
+  .home .hero-main::before { width: 92px; height: 92px; }
 }
