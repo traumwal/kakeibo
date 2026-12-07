@@ -22,15 +22,18 @@ export function Modal({ title, onClose, children }: { title: string; onClose: ()
     };
   }, []);
 
-  // 見えている範囲 (キーボードが出ているときはその上) にシートを収める
+  // 見えている範囲 (キーボードや Safari のバーの上) にシートの中身を収める。
+  // シートの背景はキーボードの裏まで伸ばし、入力欄とキーボードのあいだに後ろのページが見える隙間を作らない
   useEffect(() => {
     const vv = window.visualViewport;
     const el = backdropRef.current;
-    if (!vv || !el) return;
+    const sheet = sheetRef.current;
+    if (!vv || !el || !sheet) return;
     const fit = () => {
+      const layoutH = document.documentElement.clientHeight;
       el.style.top = `${vv.offsetTop}px`;
-      el.style.height = `${vv.height}px`;
-      el.style.bottom = 'auto';
+      const hidden = Math.max(0, Math.round(layoutH - vv.offsetTop - vv.height));
+      sheet.style.setProperty('--kb', `${hidden}px`);
     };
     fit();
     vv.addEventListener('resize', fit);
@@ -53,11 +56,14 @@ export function Modal({ title, onClose, children }: { title: string; onClose: ()
       t = setTimeout(() => {
         // ページ自体は動かさず、シートの中だけをスクロールする
         window.scrollTo(0, 0);
+        const vv = window.visualViewport;
         const s = sheet.getBoundingClientRect();
         const r = target.getBoundingClientRect();
+        const top = Math.max(s.top, vv?.offsetTop ?? 0);
+        const bottom = Math.min(s.bottom, vv ? vv.offsetTop + vv.height : s.bottom);
         const pad = 12;
-        if (r.top < s.top + pad) sheet.scrollTop += r.top - s.top - pad;
-        else if (r.bottom > s.bottom - pad) sheet.scrollTop += r.bottom - s.bottom + pad;
+        if (r.top < top + pad) sheet.scrollTop += r.top - top - pad;
+        else if (r.bottom > bottom - pad) sheet.scrollTop += r.bottom - bottom + pad;
       }, 300);
     };
     sheet.addEventListener('focusin', onFocus);
