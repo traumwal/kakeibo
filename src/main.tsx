@@ -6,7 +6,16 @@ import { StoreProvider } from './hooks/useStore';
 import './styles.css';
 import './fonts';
 
-registerSW({ immediate: true });
+// ホーム画面のアプリは開きっぱなしになりやすいので、戻ってきたときにも新しい版がないか確かめる (あれば自動で入れ替わる)
+registerSW({
+  immediate: true,
+  onRegisteredSW(_url, registration) {
+    if (!registration) return;
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') registration.update().catch(() => {});
+    });
+  },
+});
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

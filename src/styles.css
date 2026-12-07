@@ -459,8 +459,8 @@ input:focus, select:focus { outline: none; border-color: var(--accent); box-shad
 .brand-mark { display: block; width: 32px; height: 32px; border-radius: 9px; box-shadow: 0 2px 8px rgba(80, 40, 90, 0.25); }
 .side-add { gap: 8px; }
 
-/* 画面を切り替えたときに、ふわっと出す */
-main > .page { animation: page-in 0.28s ease both; }
+/* 画面を切り替えたときに、ふわっと出す。終わったあとに transform を残すと、中の固定表示 (position: fixed) がページと一緒に動くので backwards にする */
+main > .page { animation: page-in 0.28s ease backwards; }
 @keyframes page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   main > .page { animation: none; }
