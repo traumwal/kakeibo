@@ -300,7 +300,6 @@ legend { font-size: 0.85rem; color: var(--muted); padding: 0 4px; }
 .rules summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 .rules ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); display: grid; gap: 6px; }
 
-.pay-basis { max-width: 260px; margin: 12px 0 0; background: var(--surface); }
 .chip.estimate { margin-left: 6px; font-size: 0.7rem; padding: 0 6px; color: var(--c2); border-color: var(--c2); background: none; vertical-align: 1px; }
 .pay-row { display: block; }
 .pay-rule { display: block; font-size: 0.75rem; color: var(--muted); }
@@ -404,7 +403,7 @@ input:focus, select:focus { outline: none; border-color: var(--accent); box-shad
 @media (min-width: 600px) { .modal { border-radius: 24px; } }
 
 /* 切り替えボタンは、選んだものが白く浮く形 */
-.seg, .period-toggle, .view-toggle, .pay-basis, .sort-row .seg { background: var(--seg-bg); border: none; padding: 3px; gap: 3px; border-radius: 12px; }
+.seg, .period-toggle, .view-toggle, .sort-row .seg { background: var(--seg-bg); border: none; padding: 3px; gap: 3px; border-radius: 12px; }
 .seg button { border-radius: 9px; color: var(--muted); }
 .seg button + button { border-left: none; }
 .seg button.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }

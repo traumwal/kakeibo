@@ -6,8 +6,6 @@ import { addMonths, clampDay, daysBetween, monthEnd, monthStart, ymOf } from './
 export const SUBSCRIPTION_LABEL = 'サブスク・固定費';
 /** サブスク・固定費以外の、記録した支出 */
 export const VARIABLE_LABEL = '日々の支出';
-/** 支払い方法が未設定の記録 */
-export const NO_PAYMENT_LABEL = '未設定';
 
 type CalcData = Pick<AppData, 'subscriptions' | 'expenses' | 'settings'> & Partial<Pick<AppData, 'repayments'>>;
 
@@ -472,20 +470,6 @@ export function categoryBreakdown(data: CalcData, yms: string | string[]): Categ
   for (const item of subItems(data, months)) push(item.kind === 'sub' ? subGroupOf(item.sub) : SUBSCRIPTION_LABEL, item);
   const budgets = data.settings.budgets;
   return toGroups(map, (c) => (budgets[c] != null ? budgets[c] * months.length : undefined));
-}
-
-/** 支払い方法別の明細 (サブスクも含む)。金額の大きい順、未設定は最後 */
-export function paymentBreakdown(data: CalcData, yms: string | string[]): CategoryGroup[] {
-  const months = toList(yms);
-  const map = new Map<string, LedgerItem[]>();
-  const push = (key: string | undefined, item: LedgerItem) => {
-    const k = key || NO_PAYMENT_LABEL;
-    map.set(k, [...(map.get(k) ?? []), item]);
-  };
-  for (const c of countedInMonths(data, months)) push(c.expense.payment, { kind: 'expense', ...c });
-  for (const item of subItems(data, months)) push(item.kind === 'sub' ? item.sub.payment : undefined, item);
-  const groups = toGroups(map, () => undefined);
-  return [...groups.filter((g) => g.category !== NO_PAYMENT_LABEL), ...groups.filter((g) => g.category === NO_PAYMENT_LABEL)];
 }
 
 /** 設定の分類の順に並べる (設定にない分類はその後ろ、サブスク・固定費は最後。同じ順位のときは金額の大きい順) */
