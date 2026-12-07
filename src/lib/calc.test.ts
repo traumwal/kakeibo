@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   billingDateInMonth, categoryBreakdown, sortGroups, type LedgerItem, categoryTotals, friendBalances, isActiveInMonth, monthSummary, monthlyAmount, monthlyTrend,
   nextBillingDate, reviewCandidates, SUBSCRIPTION_LABEL, amountInMonth, turnOff, turnOn, isOn, markUsed, usesInLast, monthsOfYear, yearTrend,
-  paymentBreakdown, NO_PAYMENT_LABEL, axisTicks, billingDatesInMonth, shiftBilling, undoLastShift, defaultShiftFrom, alignStartDate,
+  axisTicks, billingDatesInMonth, shiftBilling, undoLastShift, defaultShiftFrom, alignStartDate,
   subscriptionYear, countedExpenses,
 } from './calc';
 import { emptyData } from './storage';
@@ -212,18 +212,6 @@ describe('年間の集計', () => {
     const g = categoryBreakdown(data, ['2026-01', '2026-02', '2026-03']);
     expect(g.map((x) => [x.category, x.amount, x.budget])).toEqual([[SUBSCRIPTION_LABEL, 3000, undefined], ['外食', 1200, 3000]]);
     expect(g[0].items).toMatchObject([{ kind: 'sub', date: null, count: 3 }]);
-  });
-});
-
-describe('支払い方法別', () => {
-  it('記録とサブスクをカードごとにまとめ、未設定は最後', () => {
-    const data = {
-      ...emptyData(),
-      expenses: [exp({ amount: 3000, payment: '楽天カード' }), exp({ amount: 9000 }), exp({ amount: 500, payment: '現金' })],
-      subscriptions: [sub({ amount: 1000, payment: '楽天カード' })],
-    };
-    const g = paymentBreakdown(data, '2026-11');
-    expect(g.map((x) => [x.category, x.amount])).toEqual([['楽天カード', 4000], ['現金', 500], [NO_PAYMENT_LABEL, 9000]]);
   });
 });
 

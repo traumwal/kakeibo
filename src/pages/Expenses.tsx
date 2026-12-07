@@ -1,7 +1,7 @@
 import { CatBadge } from '../components/Icon';
 import { useEffect, useRef, useState } from 'react';
 import { useStore } from '../hooks/useStore';
-import { borrowedOf, categoryBreakdown, countedInMonths, expensesInMonths, paymentBreakdown, sortGroups, NO_PAYMENT_LABEL, type CategoryGroup, type LedgerItem } from '../lib/calc';
+import { borrowedOf, categoryBreakdown, countedInMonths, expensesInMonths, sortGroups, type CategoryGroup, type LedgerItem } from '../lib/calc';
 import { today, ymOf } from '../lib/date';
 import { formatYen, uid } from '../lib/format';
 import type { Expense, Friend, Settlement } from '../types';
@@ -20,10 +20,6 @@ const loadView = (): View => {
     const v = localStorage.getItem(VIEW_KEY);
     return v === 'date' || v === 'payment' ? v : 'category';
   } catch { return 'category'; }
-};
-const BASIS_KEY = 'kakeibo.expenses.payBasis';
-const loadBasis = (): 'use' | 'withdraw' => {
-  try { return localStorage.getItem(BASIS_KEY) === 'withdraw' ? 'withdraw' : 'use'; } catch { return 'use'; }
 };
 /** 引き落としは先の予定も見たいので、今年でも12ヶ月すべて */
 const allMonthsOf = (year: number) => Array.from({ length: 12 }, (_, i) => `${year}-${String(i + 1).padStart(2, '0')}`);
@@ -57,7 +53,6 @@ export function Expenses({ goSettings, draft, clearDraft, formRequested, clearFo
   const months = period.months;
   const isYear = period.kind === 'year';
   const groups = sortGroups(categoryBreakdown(data, months), data.settings.categories);
-  const payGroups = paymentBreakdown(data, months);
   const periodTotal = groups.reduce((s, g) => s + g.amount, 0);
   const list = expensesInMonths(data.expenses, months).sort((a, b) => b.date.localeCompare(a.date));
   // 友達が立て替えてくれた分は返したときに数えるので、記録の合計ではなく数える額の合計
@@ -65,13 +60,8 @@ export function Expenses({ goSettings, draft, clearDraft, formRequested, clearFo
   const total = counted.reduce((s, c) => s + c.amount, 0);
   const repaidTotal = counted.filter((c) => c.repaid).reduce((s, c) => s + c.amount, 0);
   const friendName = (id: string) => data.friends.find((f) => f.id === id)?.name ?? '(削除済み)';
-  const [payBasis, setPayBasisState] = useState<'use' | 'withdraw'>(loadBasis);
-  const setPayBasis = (v: 'use' | 'withdraw') => {
-    setPayBasisState(v);
-    try { localStorage.setItem(BASIS_KEY, v); } catch { /* 保存できなくても切り替える */ }
-  };
   const hasRules = Object.keys(data.settings.cardRules ?? {}).length > 0;
-  const stmts = view === 'payment' && payBasis === 'withdraw' ? statements(data, isYear ? allMonthsOf(period.year) : months, today()) : [];
+  const stmts = view === 'payment' ? statements(data, isYear ? allMonthsOf(period.year) : months, today()) : [];
   const yearCards = [...new Set(stmts.map((s) => s.card))].map((card) => ({ card, list: stmts.filter((s) => s.card === card) }));
   const lastPayment = [...data.expenses].sort((a, b) => b.date.localeCompare(a.date)).find((e) => e.payment)?.payment;
 
@@ -121,50 +111,22 @@ export function Expenses({ goSettings, draft, clearDraft, formRequested, clearFo
 
       {view === 'payment' && (
         <>
-          <div className="seg two small pay-basis">
-            <button className={payBasis === 'use' ? 'on' : ''} aria-pressed={payBasis === 'use'} onClick={() => setPayBasis('use')}>使った月</button>
-            <button className={payBasis === 'withdraw' ? 'on' : ''} aria-pressed={payBasis === 'withdraw'} onClick={() => setPayBasis('withdraw')}>引き落とし日</button>
+          <div className="toolbar">
+            <div>{isYear ? `${period.year}年` : 'この月'}の引き落とし <b className="num">{formatYen(stmts.reduce((s, x) => s + x.amount, 0))}</b></div>
           </div>
-          {payBasis === 'use' ? (
-            <>
-              <div className="toolbar">
-                <div>支払い方法別 <b className="num">{formatYen(periodTotal)}</b></div>
-                <button className="btn primary" onClick={() => setEditing('new')}>+ 記録する</button>
-              </div>
-              {payGroups.length === 0 && <p className="empty">この期間の記録はまだありません</p>}
-              <div className="cat-cols">
-                {payGroups.map((g) => (
-                  <CategoryCard key={`${period.label}-${g.category}`} group={g} share={periodTotal > 0 ? g.amount / periodTotal : 0} onEdit={setEditing}
-                    multi={isYear} defaultOpen={false} showCategory />
-                ))}
-              </div>
-              {payGroups.length > 0 && (
-                <p className="note">
-                  サブスクの分も含めた、カードごとの合計です。{payGroups.some((g) => g.category === NO_PAYMENT_LABEL) && '「未設定」は記録やサブスクの編集で支払い方法を選ぶと振り分けられます。'}
-                  カードは<button className="link small-link" onClick={goSettings}>設定</button>で追加できます
-                </p>
-              )}
-            </>
-          ) : (
-            <>
-              <div className="toolbar">
-                <div>{isYear ? `${period.year}年` : 'この月'}の引き落とし <b className="num">{formatYen(stmts.reduce((s, x) => s + x.amount, 0))}</b></div>
-              </div>
-              {!hasRules && (
-                <p className="empty">
-                  <button className="link" onClick={goSettings}>設定</button>の「支払い方法」でカードの締め日と支払日を入れると、引き落とし額が出ます
-                </p>
-              )}
-              {hasRules && stmts.length === 0 && <p className="empty">この期間の引き落としはありません</p>}
-              <div className="cat-cols">
-                {isYear
-                  ? yearCards.map((c) => <YearCardSummary key={c.card} card={c.card} list={c.list} />)
-                  : stmts.map((st) => <StatementCard key={`${st.card}-${st.payDate}`} st={st} onEdit={setEditing} />)}
-              </div>
-              {hasRules && stmts.length > 0 && (
-                <p className="note">利用日と締め日から計算した額です。サブスクは請求日に全額で数えます。実際の請求額はカード会社の明細で確認してください</p>
-              )}
-            </>
+          {!hasRules && (
+            <p className="empty">
+              <button className="link" onClick={goSettings}>設定</button>の「支払い方法」でカードの締め日と支払日を入れると、引き落とし額が出ます
+            </p>
+          )}
+          {hasRules && stmts.length === 0 && <p className="empty">この期間の引き落としはありません</p>}
+          <div className="cat-cols">
+            {isYear
+              ? yearCards.map((c) => <YearCardSummary key={c.card} card={c.card} list={c.list} />)
+              : stmts.map((st) => <StatementCard key={`${st.card}-${st.payDate}`} st={st} onEdit={setEditing} />)}
+          </div>
+          {hasRules && stmts.length > 0 && (
+            <p className="note">利用日と締め日から計算した額です。サブスクは請求日に全額で数えます。実際の請求額はカード会社の明細で確認してください</p>
           )}
         </>
       )}
