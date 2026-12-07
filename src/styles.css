@@ -223,7 +223,7 @@ legend { font-size: 0.85rem; color: var(--muted); padding: 0 4px; }
 .actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
 
 .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); display: flex; align-items: flex-end; justify-content: center; z-index: 20; overscroll-behavior: contain; }
-.modal { background: var(--surface); width: 100%; max-width: 560px; max-height: calc(100% - 12px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; border-radius: 18px 18px 0 0; padding: 16px 16px calc(20px + env(safe-area-inset-bottom)); }
+.modal { background: var(--surface); width: 100%; max-width: 560px; max-height: calc(100% - 12px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; border-radius: 18px 18px 0 0; padding: 16px 16px calc(16px + max(env(safe-area-inset-bottom), var(--kb, 0px))); }
 @media (min-width: 600px) {
   .modal-backdrop { align-items: center; }
   .modal { border-radius: 18px; }

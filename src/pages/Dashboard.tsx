@@ -7,9 +7,9 @@ import { PeriodNav, usePeriod } from '../components/PeriodNav';
 import type { Tab } from '../App';
 import { upcomingWithdrawals } from '../lib/card';
 import type { PayDraft } from '../lib/quickadd';
-import { Icon } from '../components/Icon';
 import { Sparkles } from '../components/Sparkles';
 import { useCountUp } from '../hooks/useCountUp';
+import { Fab } from '../components/Fab';
 
 const hm = (d: Date) => d.toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 
@@ -156,7 +156,7 @@ export function Dashboard({ go, onAdd, onOpenPay }: { go: (t: Tab) => void; onAd
 
         </div>
       </div>
-      <button className="fab" onClick={onAdd} aria-label="支出を記録"><Icon name="plus" size={26} /></button>
+      <Fab onClick={onAdd} />
     </div>
   );
 }

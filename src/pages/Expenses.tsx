@@ -1,4 +1,4 @@
-import { CatBadge, Icon } from '../components/Icon';
+import { CatBadge } from '../components/Icon';
 import { useEffect, useRef, useState } from 'react';
 import { useStore } from '../hooks/useStore';
 import { borrowedOf, categoryBreakdown, countedInMonths, expensesInMonths, paymentBreakdown, sortGroups, NO_PAYMENT_LABEL, type CategoryGroup, type LedgerItem } from '../lib/calc';
@@ -10,6 +10,7 @@ import { SubIcon } from '../components/SubIcon';
 import { PeriodNav, usePeriod } from '../components/PeriodNav';
 import { statements, type Statement } from '../lib/card';
 import { frequentShops, guessShopCategory, matchPayment, type FrequentShop, type PayDraft } from '../lib/quickadd';
+import { Fab } from '../components/Fab';
 
 type View = 'category' | 'date' | 'payment';
 const VIEWS: [View, string][] = [['category', '分類別'], ['date', '日付順'], ['payment', '支払い別']];
@@ -198,7 +199,7 @@ export function Expenses({ goSettings, draft, clearDraft, formRequested, clearFo
           )}
         </>
       )}
-      <button className="fab" onClick={() => setEditing('new')} aria-label="支出を記録"><Icon name="plus" size={26} /></button>
+      {!editing && <Fab onClick={() => setEditing('new')} />}
 
       {editing && (
         <ExpenseForm
@@ -452,12 +453,12 @@ function ExpenseForm({ initial, draft, categories, shops, payments, defaultPayme
 
   return (
     <Modal title={initial ? '記録を編集' : '支出を記録'} onClose={onClose}>
-      <form className="form" onSubmit={submit}>
+      <form className="form" onSubmit={submit} autoComplete="off">
         {draft && !draft.amount && <p className="note over">払ったときに金額が届いていなかったので(QUICPay・iD など)、金額を入れてください</p>}
         {draft && <p className="note">Apple Pay の支払いから入力しました。{draft.memo && 'メモにはお店の名前が入っています。'}下の「よく使うメモ」のボタンか手入力で、使ったもの(漫画・ランチなど)に置き換えられます。分類を確かめて保存してください</p>}
         {draft && unsynced && <p className="note over">Safari で開いています。ホーム画面のアプリとはデータが別なので、設定の「クラウド同期」にログインしておくと、ここで保存した記録がアプリにも届きます</p>}
         <label>金額(円){mode === 'iPaid' && '・自分の分'}
-          <input ref={amountRef} required type="number" inputMode="numeric" min="0" value={mine} autoFocus={!initial && !draft?.amount} onChange={(e) => setMine(e.target.value)} />
+          <input ref={amountRef} required type="number" autoComplete="off" inputMode="numeric" min="0" value={mine} autoFocus={!initial && !draft?.amount} onChange={(e) => setMine(e.target.value)} />
         </label>
         {shops.length > 0 && (
           <div className="field">
@@ -495,7 +496,7 @@ function ExpenseForm({ initial, draft, categories, shops, payments, defaultPayme
             </div>
           </div>
         )}
-        <label>メモ<input value={memo} onChange={(e) => setMemo(e.target.value)} placeholder="例: 漫画 / ランチ / 100均" /></label>
+        <label>メモ<input value={memo} autoComplete="off" onChange={(e) => setMemo(e.target.value)} placeholder="例: 漫画 / ランチ / 100均" /></label>
 
         {!showFriends ? (
           <button type="button" className="link small-link left-align" onClick={() => setShowFriends(true)}>友達と立て替えがあった ›</button>
@@ -510,7 +511,7 @@ function ExpenseForm({ initial, draft, categories, shops, payments, defaultPayme
             </div>
             {mode === 'iPaid' && (
               <label>お会計の合計(円)
-                <input type="number" inputMode="numeric" min="0" value={total} onChange={(e) => setTotal(e.target.value)} placeholder="友達の分も含めた額" />
+                <input type="number" autoComplete="off" inputMode="numeric" min="0" value={total} onChange={(e) => setTotal(e.target.value)} placeholder="友達の分も含めた額" />
               </label>
             )}
             {mode !== 'self' && (
@@ -522,7 +523,7 @@ function ExpenseForm({ initial, draft, categories, shops, payments, defaultPayme
                   ))}
                 </div>
                 <div className="grid2 align-end">
-                  <input value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="友達を追加"
+                  <input value={newName} autoComplete="off" onChange={(e) => setNewName(e.target.value)} placeholder="友達を追加"
                     onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addFriend(); } }} />
                   <button type="button" className="btn" onClick={addFriend}>追加</button>
                 </div>
