@@ -27,6 +27,14 @@ describe('サブスクの金額', () => {
     expect(isActiveInMonth(s, '2026-07')).toBe(false);
   });
 
+  it('請求日より前にオフにしたら、その月の請求は数えない (更新しなかった)', () => {
+    const s = sub({ billingDay: 17, endDate: '2026-12-11' });
+    expect(billingDatesInMonth(s, '2026-11')).toEqual(['2026-11-17']);
+    expect(billingDatesInMonth(s, '2026-12')).toEqual([]);
+    expect(amountInMonth(s, '2026-12')).toBe(0);
+    expect(billingDatesInMonth(sub({ billingDay: 5, endDate: '2026-12-11' }), '2026-12')).toEqual(['2026-12-05']); // 請求後のオフは残る
+  });
+
   it('次回請求日: 今月の請求日を過ぎたら翌月、短い月は月末に丸める', () => {
     expect(nextBillingDate(sub({ billingDay: 20 }), '2026-11-12')).toBe('2026-11-20');
     expect(nextBillingDate(sub({ billingDay: 5 }), '2026-11-12')).toBe('2026-12-05');

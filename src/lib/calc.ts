@@ -103,7 +103,8 @@ export function billingDatesInMonth(sub: Subscription, ym: string): string[] {
     if ((seg.lo && d <= seg.lo) || (seg.hi && d >= seg.hi)) continue;
     out.add(d);
   }
-  return [...out].sort();
+  // オフにした日より後の請求は来ない (更新せずに解約した) ので数えない。オフにした日までの請求は残る
+  return [...out].filter((d) => !p.end || d <= p.end).sort();
 }
 
 /** その月の請求日 (2回あるときは後のほう)。請求がなければ null */

@@ -60,6 +60,14 @@ describe('引き落とし額', () => {
     expect(u.open).toBe(true);
   });
 
+  it('オフにしたサブスクは、オフにした日より後の請求を引き落としに入れない', () => {
+    const off = { ...data, expenses: [], subscriptions: [sub({ amount: 1080, billingDay: 17, endDate: '2026-12-11' })] };
+    expect(statements(off, ['2027-01'], '2026-12-11').map((s) => s.amount)).toEqual([1080]); // 11/17 の請求は残る
+    expect(statements(off, ['2027-02'], '2026-12-11')).toEqual([]); // 12/17 は来ない
+    const offAfter = { ...off, subscriptions: [sub({ amount: 1080, billingDay: 17, endDate: '2026-12-17' })] };
+    expect(statements(offAfter, ['2027-02'], '2026-12-11').map((s) => s.amount)).toEqual([1080]); // 請求日当日のオフは請求される
+  });
+
   it('締め日を設定していないカードは出さない', () => {
     const d = { ...data, settings: { ...data.settings, cardRules: {} } };
     expect(statements(d, ['2026-12'], '2026-11-16')).toEqual([]);
