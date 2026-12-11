@@ -3,7 +3,7 @@ import {
   billingDateInMonth, categoryBreakdown, sortGroups, type LedgerItem, categoryTotals, friendBalances, isActiveInMonth, monthSummary, monthlyAmount, monthlyTrend,
   nextBillingDate, reviewCandidates, SUBSCRIPTION_LABEL, amountInMonth, turnOff, turnOn, isOn, markUsed, usesInLast, monthsOfYear, yearTrend,
   axisTicks, billingDatesInMonth, shiftBilling, undoLastShift, defaultShiftFrom, alignStartDate,
-  subscriptionYear, countedExpenses,
+  subscriptionYear, countedExpenses, lastChargeIfOff,
 } from './calc';
 import { emptyData } from './storage';
 import type { Expense, Subscription } from '../types';
@@ -158,6 +158,34 @@ describe('オン/オフ', () => {
     expect(isOn(s, '2026-06-15')).toBe(false);
     expect(isActiveInMonth(s, '2026-06')).toBe(true);
     expect(isActiveInMonth(s, '2026-07')).toBe(false);
+  });
+
+  it('オフにした月でも、まだ来ていない請求は集計しない', () => {
+    // 毎月20日に請求。12/11 にオフ → 12/20 の更新はしないので12月は0
+    const s = turnOff(sub({ startDate: '2026-01-20', billingDay: 20 }), '2026-12-11');
+    expect(amountInMonth(s, '2026-11')).toBe(1000);
+    expect(amountInMonth(s, '2026-12')).toBe(0);
+    expect(billingDatesInMonth(s, '2026-12')).toEqual([]);
+    expect(nextBillingDate(s, '2026-12-11')).toBeNull();
+    // 請求日を過ぎてからオフにしたら、その月の分は残る
+    const late = turnOff(sub({ startDate: '2026-01-05', billingDay: 5 }), '2026-12-11');
+    expect(amountInMonth(late, '2026-12')).toBe(1000);
+    // 請求日当日にオフにした分も残る
+    expect(amountInMonth(turnOff(sub({ startDate: '2026-01-20', billingDay: 20 }), '2026-12-20'), '2026-12')).toBe(1000);
+  });
+
+  it('オフにした日を前に選び直すと、その後の請求は集計しない', () => {
+    // 毎月5日に請求。12/11 にスイッチを切ったが、実際は 12/3 に解約していた
+    const s = turnOff(sub({ startDate: '2026-01-05', billingDay: 5 }), '2026-12-11');
+    expect(amountInMonth(s, '2026-12')).toBe(1000);
+    const fixed = turnOff(s, '2026-12-03');
+    expect(fixed.endDate).toBe('2026-12-03');
+    expect(amountInMonth(fixed, '2026-12')).toBe(0);
+    expect(amountInMonth(fixed, '2026-11')).toBe(1000);
+    expect(lastChargeIfOff(s, '2026-12-03')).toBe('2026-11-05');
+    expect(lastChargeIfOff(s, '2026-12-05')).toBe('2026-12-05');
+    // 開始日より前にはしない
+    expect(turnOff(s, '2025-06-01').endDate).toBe('2026-01-05');
   });
 
   it('同じ月に戻したらオフを取り消す', () => {

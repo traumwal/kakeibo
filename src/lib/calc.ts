@@ -43,14 +43,19 @@ export function isActiveInMonth(sub: Subscription, ym: string): boolean {
   return periodInMonth(sub, ym) != null;
 }
 
-/** スイッチがオンか (オフにした日の翌日からオフ扱い。オフにした月の分は集計に残る) */
+/** スイッチがオンか (オフにした日の翌日からオフ扱い。オフにした日までの請求は集計に残る) */
 export function isOn(sub: Subscription, date: string): boolean {
   return !sub.endDate || sub.endDate > date;
 }
 
-/** オフにする */
+/** オフにする。オフにした日を選び直すときも使う (今の期間の開始日より前にはしない) */
 export function turnOff(sub: Subscription, date: string): Subscription {
   return { ...sub, endDate: date < sub.startDate ? sub.startDate : date };
+}
+
+/** date にオフにしたとき、最後に集計する請求日 (なければ null) */
+export function lastChargeIfOff(sub: Subscription, date: string): string | null {
+  return billingDatesUntil(turnOff(sub, date), date).pop() ?? null;
 }
 
 /** オンに戻す。同じ月のうちに戻したらオフをなかったことにし、それより後なら今の期間を履歴に残して今日から再開 */
@@ -88,7 +93,10 @@ function segmentsOf(sub: Subscription): Segment[] {
   return segs;
 }
 
-/** その月の請求日すべて (古い順)。年払いはその期間の開始月 (ずらしたあとはずらした月) にだけ請求 */
+/**
+ * その月の請求日すべて (古い順)。年払いはその期間の開始月 (ずらしたあとはずらした月) にだけ請求。
+ * オフにした日より後の請求日は、オフにしたので請求されないものとして入れない
+ */
 export function billingDatesInMonth(sub: Subscription, ym: string): string[] {
   const p = periodInMonth(sub, ym);
   if (!p) return [];
@@ -103,7 +111,7 @@ export function billingDatesInMonth(sub: Subscription, ym: string): string[] {
     if ((seg.lo && d <= seg.lo) || (seg.hi && d >= seg.hi)) continue;
     out.add(d);
   }
-  return [...out].sort();
+  return [...out].filter((d) => !p.end || d <= p.end).sort();
 }
 
 /** その月の請求日 (2回あるときは後のほう)。請求がなければ null */

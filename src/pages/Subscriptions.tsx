@@ -112,6 +112,7 @@ export function Subscriptions() {
           onBack={back}
           onEdit={() => setEditing(selected)}
           onToggle={() => toggle(selected)}
+          onOffDate={(d) => patch(selected.id, (s) => turnOff(s, d))}
           onDelete={() => remove(selected.id)}
           onMarkUsed={() => patch(selected.id, (s) => markUsed(s, t))}
           onUsage={(u: UsageLevel | undefined) => patch(selected.id, (s) => ({ ...s, usage: u }))}
