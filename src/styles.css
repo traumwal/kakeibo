@@ -288,6 +288,7 @@ legend { font-size: 0.85rem; color: var(--muted); padding: 0 4px; }
 
 .switch-row { display: flex; align-items: center; gap: 12px; }
 .switch-row b { display: block; }
+.off-date-btn { margin-top: -4px; margin-bottom: 12px; }
 .usage-stats { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 12px 0; font-size: 0.85rem; color: var(--muted); }
 .usage-stats b { color: var(--text); }
 .btn.danger.block { margin-top: 4px; background: var(--surface); }

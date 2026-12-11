@@ -48,9 +48,14 @@ export function isOn(sub: Subscription, date: string): boolean {
   return !sub.endDate || sub.endDate > date;
 }
 
-/** オフにする */
+/** オフにする。オフにした日を選び直すときも使う (今の期間の開始日より前にはしない) */
 export function turnOff(sub: Subscription, date: string): Subscription {
   return { ...sub, endDate: date < sub.startDate ? sub.startDate : date };
+}
+
+/** date にオフにしたとき、最後に集計する請求日 (なければ null) */
+export function lastChargeIfOff(sub: Subscription, date: string): string | null {
+  return billingDatesUntil(turnOff(sub, date), date).pop() ?? null;
 }
 
 /** オンに戻す。同じ月のうちに戻したらオフをなかったことにし、それより後なら今の期間を履歴に残して今日から再開 */

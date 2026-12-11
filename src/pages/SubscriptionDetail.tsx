@@ -1,6 +1,6 @@
 import { effectiveSubCategory, isAutoSubCategory, subCategoryLabel } from '../lib/categories';
 import { useState } from 'react';
-import { billingDateInMonth, currentYen, defaultShiftFrom, scheduledAround, isOn, monthlyAmount, nextBillingDate, usesInLast, yearlyAmount, type ReviewCandidate, type ReviewReason } from '../lib/calc';
+import { billingDateInMonth, currentYen, defaultShiftFrom, lastChargeIfOff, scheduledAround, isOn, monthlyAmount, nextBillingDate, usesInLast, yearlyAmount, type ReviewCandidate, type ReviewReason } from '../lib/calc';
 import { isUsd, recentMonths, yenCharge } from '../lib/fx';
 import { SubPrice, formatUsd } from '../components/Money';
 import { daysBetween, today } from '../lib/date';
@@ -22,12 +22,13 @@ const USAGE: [UsageLevel, string][] = [['often', 'よく使う'], ['sometimes', 
 const md = (d: string) => `${Number(d.slice(5, 7))}/${Number(d.slice(8))}`;
 const ymd = (d: string) => `${d.slice(0, 4)}/${md(d)}`;
 
-export function SubscriptionDetail({ sub, review, onBack, onEdit, onToggle, onDelete, onMarkUsed, onUsage, fx, onActual, onShift, onUndoShift }: {
+export function SubscriptionDetail({ sub, review, onBack, onEdit, onToggle, onOffDate, onDelete, onMarkUsed, onUsage, fx, onActual, onShift, onUndoShift }: {
   sub: Subscription;
   review?: ReviewCandidate;
   onBack: () => void;
   onEdit: () => void;
   onToggle: () => void;
+  onOffDate: (date: string) => void;
   onDelete: () => void;
   onMarkUsed: () => void;
   onUsage: (u: UsageLevel | undefined) => void;
@@ -39,6 +40,7 @@ export function SubscriptionDetail({ sub, review, onBack, onEdit, onToggle, onDe
   const t = today();
   const on = isOn(sub, t);
   const [shifting, setShifting] = useState(false);
+  const [editingOff, setEditingOff] = useState(false);
   const lastShift = sub.shifts?.length ? [...sub.shifts].sort((a, b) => a.to.localeCompare(b.to)).pop()! : null;
   const next = nextBillingDate(sub, t);
   const uses = usesInLast(sub, t, 30);
@@ -63,6 +65,10 @@ export function SubscriptionDetail({ sub, review, onBack, onEdit, onToggle, onDe
         </span>
         <Switch on={on} onChange={onToggle} label="オン/オフ" />
       </section>
+      {!on && (
+        <button className="btn block off-date-btn" onClick={() => setEditingOff(true)}>オフにした日を変える(前に解約していたとき)</button>
+      )}
+      {editingOff && <OffDateDialog sub={sub} onClose={() => setEditingOff(false)} onSave={(d) => { onOffDate(d); setEditingOff(false); }} />}
 
       {review && (
         <section className="card review-box serious">
@@ -122,6 +128,32 @@ export function SubscriptionDetail({ sub, review, onBack, onEdit, onToggle, onDe
 
       <button className="btn danger block" onClick={onDelete}>このサブスクを削除</button>
     </div>
+  );
+}
+
+/** オフにした日 (解約した日) を選び直す。その日より後の請求は集計しない */
+function OffDateDialog({ sub, onClose, onSave }: { sub: Subscription; onClose: () => void; onSave: (date: string) => void }) {
+  const t = today();
+  const [date, setDate] = useState(sub.endDate ?? t);
+  const valid = !!date && date >= sub.startDate && date <= t;
+  const last = valid ? lastChargeIfOff(sub, date) : null;
+  return (
+    <Modal title="オフにした日を変える" onClose={onClose}>
+      <form className="form" onSubmit={(e) => { e.preventDefault(); if (valid) onSave(date); }}>
+        <label>解約した日(オフにした日)
+          <input type="date" required min={sub.startDate} max={t} value={date} onChange={(e) => setDate(e.target.value)} />
+        </label>
+        {valid ? (
+          <p className="note">
+            {ymd(date)} より後の請求は集計しません。
+            {last ? `最後に集計する請求は ${ymd(last)} の分です` : 'この期間の請求は1回も集計しません'}
+          </p>
+        ) : (
+          date && <p className="note over">{date > t ? '今日より後の日は選べません' : `${ymd(sub.startDate)}(使い始めた日)より前の日は選べません`}</p>
+        )}
+        <button className="btn primary block" type="submit" disabled={!valid}>この日にする</button>
+      </form>
+    </Modal>
   );
 }
 
