@@ -59,7 +59,7 @@ export function SubscriptionDetail({ sub, review, onBack, onEdit, onToggle, onDe
       <section className="card switch-row">
         <span className="grow">
           <b>{on ? 'オン' : 'オフ'}</b>
-          <span className="sub-sub">{on ? '毎月の支出に集計しています' : `${ymd(sub.endDate!)} にオフ。翌月から集計しません`}</span>
+          <span className="sub-sub">{on ? '毎月の支出に集計しています' : `${ymd(sub.endDate!)} にオフ。この日より後の請求は集計しません`}</span>
         </span>
         <Switch on={on} onChange={onToggle} label="オン/オフ" />
       </section>

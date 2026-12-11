@@ -160,6 +160,20 @@ describe('オン/オフ', () => {
     expect(isActiveInMonth(s, '2026-07')).toBe(false);
   });
 
+  it('オフにした月でも、まだ来ていない請求は集計しない', () => {
+    // 毎月20日に請求。12/11 にオフ → 12/20 の更新はしないので12月は0
+    const s = turnOff(sub({ startDate: '2026-01-20', billingDay: 20 }), '2026-12-11');
+    expect(amountInMonth(s, '2026-11')).toBe(1000);
+    expect(amountInMonth(s, '2026-12')).toBe(0);
+    expect(billingDatesInMonth(s, '2026-12')).toEqual([]);
+    expect(nextBillingDate(s, '2026-12-11')).toBeNull();
+    // 請求日を過ぎてからオフにしたら、その月の分は残る
+    const late = turnOff(sub({ startDate: '2026-01-05', billingDay: 5 }), '2026-12-11');
+    expect(amountInMonth(late, '2026-12')).toBe(1000);
+    // 請求日当日にオフにした分も残る
+    expect(amountInMonth(turnOff(sub({ startDate: '2026-01-20', billingDay: 20 }), '2026-12-20'), '2026-12')).toBe(1000);
+  });
+
   it('同じ月に戻したらオフを取り消す', () => {
     const s = turnOn(turnOff(sub({}), '2026-06-15'), '2026-06-20');
     expect(s.endDate).toBeUndefined();
